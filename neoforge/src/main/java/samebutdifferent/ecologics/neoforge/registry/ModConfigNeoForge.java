@@ -27,6 +27,8 @@ public class ModConfigNeoForge
 
     public static final String CATEGORY_MISC = "misc";
     public static final ModConfigSpec.BooleanValue USE_VANILLA_CREATIVE_TABS;
+    public static final ModConfigSpec.BooleanValue FOXES_SPAWN_IN_FORESTS;
+    public static final ModConfigSpec.BooleanValue RABBITS_SPAWN_IN_FORESTS;
     
     static {
     	ModConfigSpec.Builder COMMON_BUILDER = new ModConfigSpec.Builder();
@@ -58,7 +60,15 @@ public class ModConfigNeoForge
         COMMON_BUILDER.comment("Miscellaneous").push(CATEGORY_PLAINS);
         USE_VANILLA_CREATIVE_TABS = COMMON_BUILDER.comment("Should Ecologics items be added to vanilla Creative Tabs?").define("useVanillaCreativeTabs", true);
         COMMON_BUILDER.pop();
-
+        
+        COMMON_BUILDER.comment("Miscellaneous").push(CATEGORY_MISC);
+        USE_VANILLA_CREATIVE_TABS = COMMON_BUILDER.comment("Spawn foxes in all forest biomes?").define("spawnFoxesinForests", true);
+        COMMON_BUILDER.pop();
+        
+        COMMON_BUILDER.comment("Miscellaneous").push(CATEGORY_MISC);
+        USE_VANILLA_CREATIVE_TABS = COMMON_BUILDER.comment("Spawn rabbits in all forest biomes?").define("spawnRabbitsinForests", true);
+        COMMON_BUILDER.pop();
+        
         COMMON_CONFIG = COMMON_BUILDER.build();
     }
 

@@ -92,6 +92,10 @@ public class ModConfigFabric implements ConfigData {
     public static class Misc {
         @Comment("Add Ecologics blocks and items to vanilla creative tabs")
         public boolean useVanillaCreativeTabs = true;
+        @Comment("Spawn foxes in all forest biomes")
+        public boolean spawnFoxesinForests = true;
+        @Comment("Spawn rabbits in all forest biomes")
+        public boolean spawnRabbitsinForests = true;
     }
     
     public static class SaveEvent implements Save<ConfigData> {
