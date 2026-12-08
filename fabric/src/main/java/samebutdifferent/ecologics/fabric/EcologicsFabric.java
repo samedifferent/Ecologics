@@ -275,10 +275,10 @@ public class EcologicsFabric implements ModInitializer
         if (config.plains.spawnSquirrels) {
             BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.PLAINS), MobCategory.CREATURE, ModEntityTypes.SQUIRREL, 10, 2, 3);
         }
-        if (config.spawnFoxesinForests) {
+        if (config.misc.spawnFoxesinForests) {
             BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST), MobCategory.CREATURE, EntityTypes.FOX, 5, 2, 4);
         }
-        if (config.spawnRabbitsinForests) {
+        if (config.misc.spawnRabbitsinForests) {
             BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST), MobCategory.CREATURE, EntityTypes.RABBIT, 15, 2, 4);
         }
     }
