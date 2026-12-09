@@ -1,13 +1,20 @@
 package samebutdifferent.ecologics.entity;
 
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.function.IntFunction;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.mojang.serialization.Codec;
+
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -15,8 +22,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.ByIdMap;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.util.Util;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -25,6 +38,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -47,6 +61,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -56,9 +71,11 @@ import samebutdifferent.ecologics.registry.ModEntityTypes;
 import samebutdifferent.ecologics.registry.ModSoundEvents;
 import samebutdifferent.ecologics.registry.ModTags;
 
-public class Squirrel extends Animal {
+public class Squirrel extends Animal 
+{
     private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(Squirrel.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> DATA_TRUSTING = SynchedEntityData.defineId(Squirrel.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(Squirrel.class, EntityDataSerializers.INT);
 
     public Squirrel(EntityType<? extends Animal> type, Level level) {
         super(type, level);
@@ -66,7 +83,6 @@ public class Squirrel extends Animal {
     }
 
     // ATTRIBUTES, GOALS, DATA
-
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 10.0D).add(Attributes.MOVEMENT_SPEED, 0.4F).add(Attributes.TEMPT_RANGE, 10.0F);
     }
@@ -85,7 +101,7 @@ public class Squirrel extends Animal {
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
         if (ConfigCommon.getFoxesAttackSquirrels()) {
-        	this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Fox.class, 6.0F, 1.1D, 1.3D));
+            this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Fox.class, 6.0F, 1.1D, 1.3D));
         }
     }
 
@@ -94,26 +110,66 @@ public class Squirrel extends Animal {
         super.defineSynchedData(builder);
         builder.define(DATA_FLAGS_ID, (byte)0);
         builder.define(DATA_TRUSTING, false);
+        builder.define(DATA_VARIANT, Squirrel.Variant.BROWN.getId());
     }
 
     @Override
     public void addAdditionalSaveData(ValueOutput value) {
         super.addAdditionalSaveData(value);
         value.putBoolean("Trusting", this.isTrusting());
+        value.store("Variant", Squirrel.Variant.CODEC, this.getVariant());
     }
 
     @Override
     public void readAdditionalSaveData(ValueInput value) {
         super.readAdditionalSaveData(value);
         this.setTrusting(value.getBooleanOr("Trusting", false));
+        this.setVariant(value.read("Variant", Squirrel.Variant.CODEC).orElse(Squirrel.Variant.DEFAULT));
     }
 
-    // BREEDING & TRUSTING
-
-    @Nullable
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pMob) {
-        return ModEntityTypes.SQUIRREL.create(pLevel, EntitySpawnReason.BREEDING);
+    public SpawnGroupData finalizeSpawn(final ServerLevelAccessor level, final DifficultyInstance difficulty, final EntitySpawnReason spawnReason, @Nullable SpawnGroupData groupData) {
+        boolean isBaby = false;
+        RandomSource random = level.getRandom();
+        if (groupData instanceof Squirrel.SquirrelGroupData) {
+            if (((Squirrel.SquirrelGroupData)groupData).getGroupSize() >= 2) {
+                isBaby = true;
+            }
+        } else {
+            groupData = new Squirrel.SquirrelGroupData(Squirrel.Variant.getCommonSpawnVariant(random), Squirrel.Variant.getCommonSpawnVariant(random));
+        }
+        if (level.getBiome(this.blockPosition()).is(BiomeTags.IS_TAIGA) && random.nextFloat() < 0.1F) {
+            this.setVariant(Squirrel.Variant.BLACK);
+        }
+        else {
+            this.setVariant(((Squirrel.SquirrelGroupData)groupData).getVariant(random));
+        }
+        if (isBaby) {
+            this.setAge(-24000);
+        }
+        return super.finalizeSpawn(level, difficulty, spawnReason, groupData);
+    }
+    
+    // BREEDING & TRUSTING
+    @Override
+    public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob partner) {
+        Squirrel baby = ModEntityTypes.SQUIRREL.create(level, EntitySpawnReason.BREEDING);
+        if (baby != null) {
+            Squirrel.Variant variant;
+            if (useRareVariant(this.random)) {
+                variant = Squirrel.Variant.getRareSpawnVariant(this.random);
+            } else {
+                variant = this.random.nextBoolean() ? this.getVariant() : ((Squirrel)partner).getVariant();
+            }
+
+            baby.setVariant(variant);
+            baby.setPersistenceRequired();
+        }
+        return baby;
+    }
+    
+    private static boolean useRareVariant(final RandomSource random) {
+        return random.nextInt(100) == 0;
     }
 
     @Override
@@ -130,10 +186,10 @@ public class Squirrel extends Animal {
     }
 
     @Override
-    public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {
-        ItemStack itemstack = pPlayer.getItemInHand(pHand);
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack itemstack = player.getItemInHand(hand);
         if (!this.isTrusting() && itemstack.is(ModTags.ItemTags.SQUIRREL_FOOD)) {
-            this.usePlayerItem(pPlayer, pHand, itemstack);
+            this.usePlayerItem(player, hand, itemstack);
             if (!this.level().isClientSide()) {
                 if (this.random.nextInt(3) == 0) {
                     this.setTrusting(true);
@@ -146,7 +202,7 @@ public class Squirrel extends Animal {
             }
             return InteractionResult.SUCCESS;
         } else {
-            return super.mobInteract(pPlayer, pHand);
+            return super.mobInteract(player, hand);
         }
     }
 
@@ -216,8 +272,8 @@ public class Squirrel extends Animal {
     // MOVEMENT
 
     @Override
-    protected PathNavigation createNavigation(Level pLevel) {
-        return new BetterWallClimberNavigation(this, pLevel);
+    protected PathNavigation createNavigation(Level level) {
+        return new BetterWallClimberNavigation(this, level);
     }
 
     @Override
@@ -269,8 +325,15 @@ public class Squirrel extends Animal {
         return super.getDimensions(pose).scale(1.0f, this.isBaby() ? 1.4f : 1.0f);
     }*/
 
-    // SOUNDS
+    public Squirrel.Variant getVariant() {
+        return Squirrel.Variant.byId(this.entityData.get(DATA_VARIANT));
+    }
 
+    private void setVariant(final Squirrel.Variant variant) {
+        this.entityData.set(DATA_VARIANT, variant.getId());
+    }
+
+    // SOUNDS
     @Override
     protected SoundEvent getAmbientSound() {
         return ModSoundEvents.SQUIRREL_AMBIENT;
@@ -371,9 +434,9 @@ public class Squirrel extends Animal {
         }
 
         @Override
-        protected boolean isValidTarget(LevelReader pLevel, BlockPos pPos) {
-            BlockState blockstate = pLevel.getBlockState(pPos);
-            return blockstate.is(BlockTags.DIRT) && pLevel.getBlockState(pPos.above()).isAir();
+        protected boolean isValidTarget(LevelReader level, BlockPos pos) {
+            BlockState blockstate = level.getBlockState(pos);
+            return blockstate.is(BlockTags.DIRT) && level.getBlockState(pos.above()).isAir();
         }
 
         protected void onReachedTarget(Level level) {
@@ -387,6 +450,73 @@ public class Squirrel extends Animal {
         @Override
         protected boolean isReachedTarget() {
             return this.reachedTarget;
+        }
+    }
+    
+    public static enum Variant implements StringRepresentable {
+        BROWN(0, "brown", true),
+        RED(1, "red", true),
+        GRAY(2, "gray", true),
+        BLACK(3, "black", false);
+
+        public static final Squirrel.Variant DEFAULT = BROWN;
+        private static final IntFunction<Squirrel.Variant> BY_ID = ByIdMap.continuous(Squirrel.Variant::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
+        public static final StreamCodec<ByteBuf, Squirrel.Variant> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Squirrel.Variant::getId);
+        public static final Codec<Squirrel.Variant> CODEC = StringRepresentable.fromEnum(Squirrel.Variant::values);
+        private final int id;
+        private final String name;
+        private final boolean common;
+
+        private Variant(final int id, final String name, final boolean common) {
+            this.id = id;
+            this.name = name;
+            this.common = common;
+        }
+
+        public int getId() {
+            return this.id;
+        }
+
+        public String getName() {
+            return this.name;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return this.name;
+        }
+
+        public static Squirrel.Variant byId(final int id) {
+            return BY_ID.apply(id);
+        }
+
+        public static Squirrel.Variant getCommonSpawnVariant(final RandomSource random) {
+            return getSpawnVariant(random, true);
+        }
+
+        public static Squirrel.Variant getRareSpawnVariant(final RandomSource random) {
+            return getSpawnVariant(random, false);
+        }
+
+        private static Squirrel.Variant getSpawnVariant(final RandomSource random, final boolean common) {
+            Squirrel.Variant[] validVariants = Arrays.stream(values()).filter(v -> v.common == common).toArray(Squirrel.Variant[]::new);
+            return Util.getRandom(validVariants, random);
+        }
+    }
+    
+    public static class SquirrelGroupData extends AgeableMob.AgeableMobGroupData {
+        public final Squirrel.Variant[] types;
+
+        public SquirrelGroupData(final Squirrel.Variant... types) {
+            super(false);
+            this.types = types;
+        }
+
+        public Squirrel.Variant getVariant(final RandomSource random) {
+            if (random.nextInt(100) <= 1) {
+                return Squirrel.Variant.BLACK;
+            }
+            return this.types[random.nextInt(this.types.length)];
         }
     }
 }

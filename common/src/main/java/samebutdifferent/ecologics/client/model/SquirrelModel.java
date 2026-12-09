@@ -19,7 +19,7 @@ import samebutdifferent.ecologics.Ecologics;
 import samebutdifferent.ecologics.client.renderer.entity.state.SquirrelRenderState;
 
 public class SquirrelModel extends EntityModel<SquirrelRenderState> {
-	public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 9.0F, 2.0F, Set.of("head"));
+    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 9.0F, 2.0F, Set.of("head"));
     public static final ModelLayerLocation SQUIRREL = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "squirrel"), "main");
     public static final ModelLayerLocation SQUIRREL_BABY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "squirrel_baby"), "main");
     private final ModelPart head;
@@ -35,7 +35,7 @@ public class SquirrelModel extends EntityModel<SquirrelRenderState> {
     private final ModelPart tail;
 
     public SquirrelModel(ModelPart root) {
-    	super(root);
+        super(root);
         //super(true, 9.0f, 2.0f);
         this.head = root.getChild("head");
         this.body = root.getChild("body");
@@ -70,12 +70,12 @@ public class SquirrelModel extends EntityModel<SquirrelRenderState> {
     }
     
     public static LayerDefinition createBaby() {
-    	return createBodyLayer().apply(BABY_TRANSFORMER);
+        return createBodyLayer().apply(BABY_TRANSFORMER);
     }
 
     @Override
     public void setupAnim(SquirrelRenderState entity) { // , float walkAnimationPos, float walkAnimationSpeed, float ageInTicks, float netHeadYaw, float headPitch
-    	super.setupAnim(entity);
+        super.setupAnim(entity);
         this.body.getAllParts().forEach(ModelPart::resetPose);
         this.head.resetPose();
 
