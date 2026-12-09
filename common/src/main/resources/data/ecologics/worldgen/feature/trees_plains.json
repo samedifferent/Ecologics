@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "ecologics:walnut_tree",
+        "placement": []
+      },
+      "weight": 19
+    },
+    {
+      "data": {
+        "feature": "ecologics:walnut_tree_bees",
+        "placement": []
+      },
+      "weight": 1
+    },
+    {
+      "data": "ecologics:fallen_walnut_tree",
+      "weight": 2
+    }
+  ]
+}

@@ -28,10 +28,10 @@
                   {
                     "type": "minecraft:table_bonus",
                     "chances": [
-                      0.05,
-                      0.0625,
-                      0.083333336,
-                      0.1
+                      0.025,
+                      0.03125,
+                      0.04168,
+                      0.05
                     ],
                     "enchantment": "minecraft:fortune"
                   }

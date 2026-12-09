@@ -1,0 +1,6 @@
+{
+  "type": "fabric:add_features",
+  "biomes": "minecraft:desert",
+  "features": "ecologics:prickly_pear",
+  "step": "vegetal_decoration"
+}

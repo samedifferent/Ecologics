@@ -21,24 +21,24 @@
           }
         }
       },
-	  {
-	    "weight": 1,
-	    "data": {
-	      "id": "ecologics:seashell",
-	      "properties": {
-	        "facing": "west"
-	      }
-	    }
-	  },
-	  {
-	    "weight": 1,
-	    "data": {
-	      "id": "ecologics:seashell",
-	      "properties": {
-	        "facing": "east"
-	      }
-	    }
-	  }
+      {
+        "weight": 1,
+        "data": {
+          "id": "ecologics:seashell",
+          "properties": {
+            "facing": "west"
+          }
+        }
+      },
+      {
+        "weight": 1,
+        "data": {
+          "id": "ecologics:seashell",
+          "properties": {
+            "facing": "east"
+          }
+        }
+      }
     ]
   }
 }

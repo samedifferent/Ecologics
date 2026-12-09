@@ -3,6 +3,8 @@
   "biomes": [
     "minecraft:frozen_ocean",
     "minecraft:frozen_river",
+    "minecraft:ice_spikes",
+    "minecraft:snowy_beach",
     "minecraft:snowy_plains"
   ],
   "spawners": [

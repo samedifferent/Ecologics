@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "ecologics:green_maple_tree",
+        "placement": []
+      },
+      "weight": 18
+    },
+    {
+      "data": {
+        "feature": "ecologics:maple_tree_bees",
+        "placement": []
+      },
+      "weight": 2
+    },
+    {
+      "data": "ecologics:fallen_maple_tree",
+      "weight": 1
+    }
+  ]
+}

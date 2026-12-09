@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:ore_vein",
+  "density": "minecraft:nether/ore_vein/gold_density",
+  "filler_block": "minecraft:blackstone",
+  "filler_gap": "minecraft:overworld/ore_vein/gap",
+  "ore_block": "minecraft:nether_gold_ore",
+  "raw_ore_block": "minecraft:raw_gold_block",
+  "raw_ore_chance": 0.02,
+  "richness": "minecraft:overworld/ore_vein/richness"
+}

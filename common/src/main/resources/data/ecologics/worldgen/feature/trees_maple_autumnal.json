@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "data": {
+        "feature": "ecologics:red_maple_tree_leaf_litter",
+        "placement": []
+      },
+      "weight": 8
+    },
+    {
+      "data": {
+        "feature": "ecologics:orange_maple_tree_leaf_litter",
+        "placement": []
+      },
+      "weight": 12
+    },
+    {
+      "data": {
+        "feature": "ecologics:yellow_maple_tree_leaf_litter",
+        "placement": []
+      },
+      "weight": 10
+    },
+    {
+      "data": "ecologics:fallen_maple_tree",
+      "weight": 4
+    }
+  ]
+}

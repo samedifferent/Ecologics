@@ -1,0 +1,10 @@
+{
+  "type": "fabric:add_features",
+  "biomes": [
+    "minecraft:frozen_ocean",
+    "minecraft:frozen_river",
+    "minecraft:snowy_plains"
+  ],
+  "features": "ecologics:disk_thin_ice",
+  "step": "top_layer_modification"
+}
