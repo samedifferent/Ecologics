@@ -20,7 +20,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
-public class CoconutLeavesBlock extends UntintedParticleLeavesBlock {
+public class CoconutLeavesBlock extends UntintedParticleLeavesBlock 
+{
     public static final IntegerProperty DISTANCE_9 = IntegerProperty.create("distance_9", 1, 9);
 
     public CoconutLeavesBlock(float leafParticleChance, ParticleOptions particleOptions, Properties properties) {
@@ -30,7 +31,7 @@ public class CoconutLeavesBlock extends UntintedParticleLeavesBlock {
 
     @Override
     public boolean isRandomlyTicking(BlockState state) {
-        return state.getValue(DISTANCE_9) == 9 && !state.getValue(PERSISTENT);
+        return (state.getValue(DISTANCE) == 7 && state.getValue(DISTANCE_9) == 9) && !state.getValue(PERSISTENT);
     }
 
     @Override
@@ -42,62 +43,62 @@ public class CoconutLeavesBlock extends UntintedParticleLeavesBlock {
     }
 
     @Override
-    protected boolean decaying(BlockState pState) {
-        return !pState.getValue(PERSISTENT) && pState.getValue(DISTANCE_9) == 9;
+    protected boolean decaying(BlockState state) {
+        if (state.getValue(PERSISTENT)) {
+            return false;
+        }
+        return (state.getValue(DISTANCE) == 7 && state.getValue(DISTANCE_9) == 9);
     }
 
     @Override
-    public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
-        pLevel.setBlock(pPos, updateDistance(pState, pLevel, pPos), 3);
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource randomSource) {
+        level.setBlock(pos, updateDistance(state, level, pos), 3);
     }
 
     @Override
     public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess scheduledTickAccess, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-        	scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-
-        int i = getDistanceAt(neighborState) + 1;
-        if (i != 1 || state.getValue(DISTANCE_9) != i) {
-        	scheduledTickAccess.scheduleTick(pos, this, 1);
+        int distanceFromNeighbor = getDistanceAt(neighborState) + 1;
+        if (distanceFromNeighbor != 1 || state.getValue(DISTANCE_9) != distanceFromNeighbor) {
+            scheduledTickAccess.scheduleTick(pos, this, 1);
         }
-
         return state;
     }
 
-    private static BlockState updateDistance(BlockState pState, LevelAccessor pLevel, BlockPos pPos) {
-        int i = 9;
+    private static BlockState updateDistance(BlockState state, LevelAccessor level, BlockPos pos) {
+        int newDistance = 9;
         BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
 
         for(Direction direction : Direction.values()) {
-            blockpos$mutableblockpos.setWithOffset(pPos, direction);
-            i = Math.min(i, getDistanceAt(pLevel.getBlockState(blockpos$mutableblockpos)) + 1);
-            if (i == 1) {
+            blockpos$mutableblockpos.setWithOffset(pos, direction);
+            newDistance = Math.min(newDistance, getDistanceAt(level.getBlockState(blockpos$mutableblockpos)) + 1);
+            if (newDistance == 1) {
                 break;
             }
         }
-
-        return pState.setValue(DISTANCE_9, i);
+        return state.setValue(DISTANCE_9, newDistance).setValue(DISTANCE, Math.min(newDistance, 7));
     }
 
-    private static int getDistanceAt(BlockState pNeighbor) {
-        if (pNeighbor.is(BlockTags.LOGS)) {
+    private static int getDistanceAt(BlockState neighbour) {
+        if (neighbour.is(BlockTags.LOGS)) {
             return 0;
         } else {
-            return pNeighbor.getBlock() instanceof CoconutLeavesBlock ? pNeighbor.getValue(DISTANCE_9) : 9;
+            return neighbour.getBlock() instanceof CoconutLeavesBlock ? (neighbour.getValue(DISTANCE) < 7 ? Math.min(neighbour.getValue(DISTANCE_9), neighbour.getValue(DISTANCE)) : neighbour.getValue(DISTANCE_9)) : 9;
         }
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        super.createBlockStateDefinition(pBuilder);
-        pBuilder.add(DISTANCE_9);
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(DISTANCE_9);
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext pContext) {
-        FluidState fluidstate = pContext.getLevel().getFluidState(pContext.getClickedPos());
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        FluidState fluidstate = context.getLevel().getFluidState(context.getClickedPos());
         BlockState blockstate = this.defaultBlockState().setValue(PERSISTENT, true).setValue(WATERLOGGED, fluidstate.getType() == Fluids.WATER);
-        return updateDistance(blockstate, pContext.getLevel(), pContext.getClickedPos());
+        return updateDistance(blockstate, context.getLevel(), context.getClickedPos());
     }
 }
