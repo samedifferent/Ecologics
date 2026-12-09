@@ -6,24 +6,33 @@ import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import samebutdifferent.ecologics.Ecologics;
 import samebutdifferent.ecologics.client.EcologicsClient;
 import samebutdifferent.ecologics.client.MapleSapCauldronTintSource;
 import samebutdifferent.ecologics.client.MapleSapParticle;
+import samebutdifferent.ecologics.client.gui.ModConfigScreen;
 import samebutdifferent.ecologics.client.model.CoconutCrabModel;
 import samebutdifferent.ecologics.client.model.PenguinModel;
 import samebutdifferent.ecologics.client.model.SquirrelModel;
 import samebutdifferent.ecologics.registry.ModBlocks;
 import samebutdifferent.ecologics.registry.ModParticleTypes;
 
+@Mod(value = "ecologics", dist = Dist.CLIENT)
 @EventBusSubscriber(modid = Ecologics.MOD_ID, value = Dist.CLIENT)
 public class EcologicsNeoForgeClient 
 {
+    public EcologicsNeoForgeClient(ModContainer container) {
+        container.registerExtensionPoint(IConfigScreenFactory.class, (_, parentScreen) -> new ModConfigScreen(parentScreen));
+    }
+
 	@SubscribeEvent
     public static void init(FMLClientSetupEvent event) {
         event.enqueueWork(EcologicsClient::init);

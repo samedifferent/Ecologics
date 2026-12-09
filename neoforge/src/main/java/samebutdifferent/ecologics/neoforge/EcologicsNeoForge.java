@@ -38,7 +38,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.RegisterCauldronInteractionEvent;
@@ -58,7 +57,6 @@ import samebutdifferent.ecologics.entity.Penguin;
 import samebutdifferent.ecologics.entity.data.CamelChestDataHelper;
 import samebutdifferent.ecologics.neoforge.integration.farmersdelight.FarmersDelightCompat;
 import samebutdifferent.ecologics.neoforge.registry.CamelChestDataHelperNeoForge;
-import samebutdifferent.ecologics.neoforge.registry.ModConfigNeoForge;
 import samebutdifferent.ecologics.neoforge.registry.ModDataAttachments;
 import samebutdifferent.ecologics.neoforge.registry.ModGlobalLootModifiers;
 import samebutdifferent.ecologics.registry.ModBlockEntityTypes;
@@ -82,7 +80,8 @@ import samebutdifferent.ecologics.worldgen.structure.pieces.ModStructurePieces;
 public class EcologicsNeoForge 
 {
     public EcologicsNeoForge(IEventBus bus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.STARTUP, ModConfigNeoForge.COMMON_CONFIG);
+        ConfigCommon.initializeConfigs();
+        //container.registerConfig(ModConfig.Type.STARTUP, ConfigCommon.CONFIG);
 
         ModGlobalLootModifiers.GLM.register(bus);
         ModDataAttachments.ATTACHMENTS.register(bus);
@@ -103,7 +102,7 @@ public class EcologicsNeoForge
     private void setup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             Ecologics.commonSetup();
-            ModConfigNeoForge.updateConfigs();
+            //ModConfigNeoForge.updateConfigs();
             CamelChestDataHelper.registerHandler(new CamelChestDataHelperNeoForge());
         });
     }
