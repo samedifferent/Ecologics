@@ -12,7 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.material.FluidState;
 import samebutdifferent.ecologics.registry.ModParticleTypes;
 
-public class MapleSapParticle extends SingleQuadParticle 
+public class MapleSapParticle extends SingleQuadParticle
 {
     private SimpleParticleType type;
 

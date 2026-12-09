@@ -52,9 +52,9 @@ public class PotBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     }
 
     @SuppressWarnings("deprecation")
-	@Override
-    public boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos) {
-        return pLevel.getBlockState(pPos.below()).isSolid();
+    @Override
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return level.getBlockState(pos.below()).isSolid();
     }
 
     @Override
@@ -68,12 +68,12 @@ public class PotBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     }
 
     @Override
-    public InteractionResult useItemOn(ItemStack itemstack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
-        BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
+    public InteractionResult useItemOn(ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof PotBlockEntity potBlockEntity) {
             if (!itemstack.isEmpty()) {
-                if (!pLevel.isClientSide() && potBlockEntity.addItem(pPlayer.getAbilities().instabuild ? itemstack.copy() : itemstack)) {
-                    pLevel.playSound(null, pPos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, pLevel.getRandom().nextFloat() * 0.4F);
+                if (!level.isClientSide() && potBlockEntity.addItem(player.getAbilities().instabuild ? itemstack.copy() : itemstack)) {
+                    level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F);
                     return InteractionResult.SUCCESS;
                 }
                 return InteractionResult.CONSUME;
@@ -82,29 +82,29 @@ public class PotBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
         return InteractionResult.CONSUME;
     }
 
-    public static void signalItemAdded(Level pLevel, BlockPos pPos, BlockState pState) {
-        changePowered(pLevel, pPos, pState, true);
-        pLevel.scheduleTick(pPos, pState.getBlock(), 2);
+    public static void signalItemAdded(Level level, BlockPos pos, BlockState state) {
+        changePowered(level, pos, state, true);
+        level.scheduleTick(pos, state.getBlock(), 2);
     }
 
-    private static void changePowered(Level pLevel, BlockPos pPos, BlockState pState, boolean pPowered) {
-        pLevel.setBlock(pPos, pState.setValue(POWERED, pPowered), 3);
-        updateBelow(pLevel, pPos, pState);
+    private static void changePowered(Level level, BlockPos pos, BlockState state, boolean powered) {
+        level.setBlock(pos, state.setValue(POWERED, powered), 3);
+        updateBelow(level, pos, state);
     }
 
-    private static void updateBelow(Level pLevel, BlockPos pPos, BlockState pState) {
-        pLevel.updateNeighborsAt(pPos.below(), pState.getBlock());
+    private static void updateBelow(Level level, BlockPos pos, BlockState state) {
+        level.updateNeighborsAt(pos.below(), state.getBlock());
     }
 
     @Override
-    public void tick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRand) {
-        changePowered(pLevel, pPos, pState, false);
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource pRand) {
+        changePowered(level, pos, state, false);
     }
 
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-    	FluidState fluidstate = context.getLevel().getFluidState(context.getClickedPos());
+        FluidState fluidstate = context.getLevel().getFluidState(context.getClickedPos());
         return super.getStateForPlacement(context).setValue(POWERED, false).setValue(WATERLOGGED, Boolean.valueOf(fluidstate.getType() == Fluids.WATER));
     }
 
@@ -117,34 +117,34 @@ public class PotBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
             }
         }
         if (state.getValue(POWERED)) {
-        	level.updateNeighborsAt(pos.below(), this);
+            level.updateNeighborsAt(pos.below(), this);
         }
         return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
-    public boolean isSignalSource(BlockState pState) {
+    public boolean isSignalSource(BlockState state) {
         return true;
     }
 
     @Override
-    public int getSignal(BlockState pBlockState, BlockGetter pBlockAccess, BlockPos pPos, Direction pSide) {
-        return pBlockState.getValue(POWERED) ? 15 : 0;
+    public int getSignal(BlockState blockState, BlockGetter pBlockAccess, BlockPos pos, Direction pSide) {
+        return blockState.getValue(POWERED) ? 15 : 0;
     }
 
     @Override
-    public int getDirectSignal(BlockState pBlockState, BlockGetter pBlockAccess, BlockPos pPos, Direction pSide) {
-        return pSide == Direction.UP && pBlockState.getValue(POWERED) ? 15 : 0;
+    public int getDirectSignal(BlockState blockState, BlockGetter pBlockAccess, BlockPos pos, Direction pSide) {
+        return pSide == Direction.UP && blockState.getValue(POWERED) ? 15 : 0;
     }
 
     @Override
-    public boolean hasAnalogOutputSignal(BlockState pState) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState pBlockState, Level pLevel, BlockPos pPos, Direction direction) {
-        BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
+    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos pos, Direction direction) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof PotBlockEntity pot) {
             return pot.getRedstoneSignal();
         }
@@ -153,23 +153,23 @@ public class PotBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
     }
 
     @Override
-    public boolean isPathfindable(BlockState pState, PathComputationType pType) {
+    public boolean isPathfindable(BlockState state, PathComputationType pType) {
         return false;
     }
     
     @Override
-    public FluidState getFluidState(BlockState pState) {
-        return pState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
+    public FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {
-        return new PotBlockEntity(pPos, pState);
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new PotBlockEntity(pos, state);
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState pState) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 

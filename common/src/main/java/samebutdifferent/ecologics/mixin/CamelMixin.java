@@ -148,6 +148,6 @@ public class CamelMixin extends AbstractHorse implements CamelChestDataHolder
     
     @Override
     public void setChest(boolean hasChest) {
-    	CamelChestDataHelper.setChest((Camel)(Object)this, hasChest);
+        CamelChestDataHelper.setChest((Camel)(Object)this, hasChest);
     }
 }

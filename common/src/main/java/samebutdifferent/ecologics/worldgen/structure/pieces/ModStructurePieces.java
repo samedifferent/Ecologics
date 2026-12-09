@@ -10,7 +10,7 @@ import samebutdifferent.ecologics.worldgen.structure.structures.DesertRuinPieces
 
 public class ModStructurePieces 
 {
-	public static void init() {}
-	
+    public static void init() {}
+    
     public static final StructurePieceType DESERT_RUIN = Registry.register(BuiltInRegistries.STRUCTURE_PIECE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "drp"), (StructureTemplateType)DesertRuinPieces.DesertRuinPiece::create);
 }

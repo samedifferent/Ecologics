@@ -69,19 +69,19 @@ import samebutdifferent.ecologics.block.properties.ModWoodType;
 
 public class ModBlocks
 {
-	public static final Item.Properties DEFAULT_BLOCK_ITEM_PROPERTIES = new Item.Properties().useBlockDescriptionPrefix(); 
-	
+    public static final Item.Properties DEFAULT_BLOCK_ITEM_PROPERTIES = new Item.Properties().useBlockDescriptionPrefix(); 
+    
     public static void init() {
-    	for (Triplet<Identifier, Block, Item.Properties> registry : BLOCKS) {
-    		Registry.register(BuiltInRegistries.BLOCK, registry.getA(), registry.getB());
-    	}
+        for (Triplet<Identifier, Block, Item.Properties> registry : BLOCKS) {
+            Registry.register(BuiltInRegistries.BLOCK, registry.getA(), registry.getB());
+        }
     }
     
     public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties blockProperties, @Nullable Item.Properties itemProperties) {
-    	ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name));
-    	Block block = blockFactory.apply(blockProperties.setId(blockKey));
-    	BLOCKS.add(new Triplet<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), block, itemProperties));
-    	return block;
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name));
+        Block block = blockFactory.apply(blockProperties.setId(blockKey));
+        BLOCKS.add(new Triplet<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), block, itemProperties));
+        return block;
     }
     
     public static final ArrayList<Triplet<Identifier, Block, Item.Properties>> BLOCKS = new ArrayList<>();

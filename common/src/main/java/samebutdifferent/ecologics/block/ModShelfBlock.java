@@ -8,9 +8,9 @@ import samebutdifferent.ecologics.block.entity.ModShelfBlockEntity;
 
 public class ModShelfBlock extends ShelfBlock
 {
-	public ModShelfBlock(Properties properties) {
-		super(properties);
-	}
+    public ModShelfBlock(Properties properties) {
+        super(properties);
+    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

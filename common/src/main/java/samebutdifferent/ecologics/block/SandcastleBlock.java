@@ -46,13 +46,13 @@ public class SandcastleBlock extends HorizontalDirectionalBlock
     }
     
     @Override
-    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext pContext) {
         return SHAPE;
     }
 
     @Override
-    public boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos) {
-        return pLevel.getBlockState(pPos.below()).is(Blocks.SAND);
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return level.getBlockState(pos.below()).is(Blocks.SAND);
     }
 
     @Override
@@ -61,37 +61,37 @@ public class SandcastleBlock extends HorizontalDirectionalBlock
     }
 
     @Override
-    public void stepOn(Level pLevel, BlockPos pPos, BlockState pState, Entity pEntity) {
-        this.destroySandcastle(pLevel, pState, pPos, pEntity, 50);
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        this.destroySandcastle(level, state, pos, entity, 50);
     }
 
     @Override
-    public void fallOn(Level pLevel, BlockState pState, BlockPos pPos, Entity pEntity, double pFallDistance) {
-        this.destroySandcastle(pLevel, pState, pPos, pEntity, 3);
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double pFallDistance) {
+        this.destroySandcastle(level, state, pos, entity, 3);
     }
 
-    private void destroySandcastle(Level pLevel, BlockState pState, BlockPos pPos, Entity pEntity, int chance) {
-        if (this.canBreakSandcastle(pEntity)) {
-            if (!pLevel.isClientSide() && pLevel.getRandom().nextInt(chance) == 0) {
-                pLevel.playSound(null, pPos, SoundEvents.SAND_FALL, SoundSource.BLOCKS, 1.0F, 1.0F);
-                if (pState.getValue(EGGS_INSIDE) > 0) {
-                    if (((ServerLevel)pLevel).getGameRules().get(GameRules.BLOCK_DROPS)) {
-                        Block.dropResources(pState, pLevel, pPos);
+    private void destroySandcastle(Level level, BlockState state, BlockPos pos, Entity entity, int chance) {
+        if (this.canBreakSandcastle(entity)) {
+            if (!level.isClientSide() && level.getRandom().nextInt(chance) == 0) {
+                level.playSound(null, pos, SoundEvents.SAND_FALL, SoundSource.BLOCKS, 1.0F, 1.0F);
+                if (state.getValue(EGGS_INSIDE) > 0) {
+                    if (((ServerLevel)level).getGameRules().get(GameRules.BLOCK_DROPS)) {
+                        Block.dropResources(state, level, pos);
                     }
-                    pLevel.setBlockAndUpdate(pPos, Blocks.TURTLE_EGG.defaultBlockState().setValue(TurtleEggBlock.EGGS, pState.getValue(EGGS_INSIDE)).setValue(TurtleEggBlock.HATCH, pState.getValue(HATCH)));
+                    level.setBlockAndUpdate(pos, Blocks.TURTLE_EGG.defaultBlockState().setValue(TurtleEggBlock.EGGS, state.getValue(EGGS_INSIDE)).setValue(TurtleEggBlock.HATCH, state.getValue(HATCH)));
                 } else {
-                    pLevel.destroyBlock(pPos, true);
+                    level.destroyBlock(pos, true);
                 }
             }
         }
     }
 
-    private boolean canBreakSandcastle(Entity pEntity) {
-        if (!(pEntity instanceof Turtle)) {
-            if (!(pEntity instanceof LivingEntity)) {
+    private boolean canBreakSandcastle(Entity entity) {
+        if (!(entity instanceof Turtle)) {
+            if (!(entity instanceof LivingEntity)) {
                 return false;
             } else {
-                return pEntity instanceof Player;
+                return entity instanceof Player;
             }
         } else {
             return false;
@@ -110,49 +110,49 @@ public class SandcastleBlock extends HorizontalDirectionalBlock
     }
 
     @Override
-    public boolean isRandomlyTicking(BlockState pState) {
-        return pState.getValue(EGGS_INSIDE) > 0;
+    public boolean isRandomlyTicking(BlockState state) {
+        return state.getValue(EGGS_INSIDE) > 0;
     }
 
     @Override
-    public void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
-        if (this.shouldUpdateHatchLevel(pLevel)) {
-            int hatch = pState.getValue(HATCH);
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource pRandom) {
+        if (this.shouldUpdateHatchLevel(level)) {
+            int hatch = state.getValue(HATCH);
             if (hatch < 2) {
-                pLevel.playSound(null, pPos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
-                pLevel.setBlock(pPos, pState.setValue(HATCH, hatch + 1), 2);
+                level.playSound(null, pos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
+                level.setBlock(pos, state.setValue(HATCH, hatch + 1), 2);
             } else {
-                pLevel.playSound(null, pPos, SoundEvents.TURTLE_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
-                pLevel.playSound(null, pPos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
-                pLevel.removeBlock(pPos, false);
+                level.playSound(null, pos, SoundEvents.TURTLE_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
+                level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
+                level.removeBlock(pos, false);
 
-                for(int i = 0; i < pState.getValue(EGGS_INSIDE); ++i) {
-                    pLevel.levelEvent(2001, pPos, Block.getId(pState));
-                    Turtle turtle = EntityTypes.TURTLE.create(pLevel, EntitySpawnReason.BREEDING);
+                for(int i = 0; i < state.getValue(EGGS_INSIDE); ++i) {
+                    level.levelEvent(2001, pos, Block.getId(state));
+                    Turtle turtle = EntityTypes.TURTLE.create(level, EntitySpawnReason.BREEDING);
                     turtle.setAge(-24000);
-                    turtle.setHomePos(pPos);
-                    turtle.snapTo((double)pPos.getX() + 0.3D + (double)i * 0.2D, pPos.getY(), (double)pPos.getZ() + 0.3D, 0.0F, 0.0F);
-                    pLevel.addFreshEntity(turtle);
+                    turtle.setHomePos(pos);
+                    turtle.snapTo((double)pos.getX() + 0.3D + (double)i * 0.2D, pos.getY(), (double)pos.getZ() + 0.3D, 0.0F, 0.0F);
+                    level.addFreshEntity(turtle);
                 }
             }
         }
 
     }
 
-    private boolean shouldUpdateHatchLevel(Level pLevel) {
-        float time = pLevel.getOverworldClockTime();
+    private boolean shouldUpdateHatchLevel(Level level) {
+        float time = level.getOverworldClockTime();
         if ((double)time < 0.69D && (double)time > 0.65D) {
             return true;
         } else {
-            return pLevel.getRandom().nextInt(2) == 0;
+            return level.getRandom().nextInt(2) == 0;
         }
     }
 
     @Override
-    public void playerDestroy(ServerLevel pLevel, ServerPlayer pPlayer, BlockPos pPos, BlockState pState, @Nullable BlockEntity pBlockEntity, ItemStack pTool) {
-        super.playerDestroy(pLevel, pPlayer, pPos, pState, pBlockEntity, pTool);
-        if (pState.getValue(EGGS_INSIDE) > 0) {
-            pLevel.setBlockAndUpdate(pPos, Blocks.TURTLE_EGG.defaultBlockState().setValue(TurtleEggBlock.EGGS, pState.getValue(EGGS_INSIDE)).setValue(TurtleEggBlock.HATCH, pState.getValue(HATCH)));
+    public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity pBlockEntity, ItemStack pTool) {
+        super.playerDestroy(level, player, pos, state, pBlockEntity, pTool);
+        if (state.getValue(EGGS_INSIDE) > 0) {
+            level.setBlockAndUpdate(pos, Blocks.TURTLE_EGG.defaultBlockState().setValue(TurtleEggBlock.EGGS, state.getValue(EGGS_INSIDE)).setValue(TurtleEggBlock.HATCH, state.getValue(HATCH)));
         }
     }
 }

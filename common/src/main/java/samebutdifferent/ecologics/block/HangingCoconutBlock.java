@@ -113,12 +113,12 @@ public class HangingCoconutBlock extends FallingBlock implements BonemealableBlo
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean bool) {
-    	return ModBlocks.COCONUT.asItem().getDefaultInstance();
+        return ModBlocks.COCONUT.asItem().getDefaultInstance();
     }
     
     @Override
-    protected void falling(FallingBlockEntity pEntity) {
-        pEntity.setHurtsEntities(1.0F, 20);
+    protected void falling(FallingBlockEntity entity) {
+        entity.setHurtsEntities(1.0F, 20);
     }
 
     @Override
@@ -154,11 +154,11 @@ public class HangingCoconutBlock extends FallingBlock implements BonemealableBlo
     
     @Override
     public void onBrokenAfterFall(Level level, BlockPos pos, FallingBlockEntity fallingBlock) {
-    	if ((level.getRandom().nextFloat() < 0.25F || level.getFluidState(pos).getType() == Fluids.FLOWING_WATER || level.getFluidState(pos).getType() == Fluids.WATER) && FallingBlock.isFree(level.getBlockState(pos))) {
-    		boolean waterfilled = level.getBlockState(pos).getBlock() == Blocks.WATER;
-    		level.setBlock(pos, ModBlocks.COCONUT.defaultBlockState().setValue(CoconutBlock.WATERLOGGED, waterfilled), UPDATE_ALL);
-    		return;
-    	}
+        if ((level.getRandom().nextFloat() < 0.25F || level.getFluidState(pos).getType() == Fluids.FLOWING_WATER || level.getFluidState(pos).getType() == Fluids.WATER) && FallingBlock.isFree(level.getBlockState(pos))) {
+            boolean waterfilled = level.getBlockState(pos).getBlock() == Blocks.WATER;
+            level.setBlock(pos, ModBlocks.COCONUT.defaultBlockState().setValue(CoconutBlock.WATERLOGGED, waterfilled), UPDATE_ALL);
+            return;
+        }
         level.playSound(null, pos, ModSoundEvents.COCONUT_SMASH, SoundSource.BLOCKS, 0.7f, 0.9f + level.getRandom().nextFloat() * 0.2f);
         if (level.getRandom().nextFloat() <= ConfigCommon.getCoconutCrabSpawnChance()) {
             CoconutCrab coconutCrab = ModEntityTypes.COCONUT_CRAB.create(level, EntitySpawnReason.NATURAL);

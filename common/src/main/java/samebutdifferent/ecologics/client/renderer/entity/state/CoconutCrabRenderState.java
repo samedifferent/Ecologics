@@ -6,6 +6,6 @@ import samebutdifferent.ecologics.Ecologics;
 
 public class CoconutCrabRenderState extends LivingEntityRenderState
 {
-	public static final Identifier DEFAULT_TEXTURE = Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "textures/entity/coconut_crab.png");
-	public boolean hasCoconut;
+    public static final Identifier DEFAULT_TEXTURE = Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "textures/entity/coconut_crab.png");
+    public boolean hasCoconut;
 }

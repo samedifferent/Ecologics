@@ -18,7 +18,7 @@ public class ModStructures<S extends Structure>
     public static void init() {}
     
     public static <S extends Structure> StructureType<S> registerStructure(String name, MapCodec<S> codec) {
-    	return Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), () -> codec);
+        return Registry.register(BuiltInRegistries.STRUCTURE_TYPE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), () -> codec);
     }
     
     public static final ArrayList<Pair<Identifier, StructureType<?>>> STRUCTURES = new ArrayList<>();

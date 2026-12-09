@@ -8,5 +8,5 @@ import samebutdifferent.ecologics.Ecologics;
 
 public class ModJukeboxSongs
 {
-	public static final ResourceKey<JukeboxSong> COCONUT = ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "coconut"));
+    public static final ResourceKey<JukeboxSong> COCONUT = ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "coconut"));
 }

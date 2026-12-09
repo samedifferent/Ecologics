@@ -12,14 +12,14 @@ import samebutdifferent.ecologics.Ecologics;
 public class ModSoundEvents 
 {
     public static void init() {
-    	for (Pair<Identifier, SoundEvent> registry : SOUND_EVENTS) {
-    		Registry.register(BuiltInRegistries.SOUND_EVENT, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, SoundEvent> registry : SOUND_EVENTS) {
+            Registry.register(BuiltInRegistries.SOUND_EVENT, registry.getA(), registry.getB());
+        }
     }
     
     public static SoundEvent registerSoundEvent(String name, SoundEvent sound) {
-    	SOUND_EVENTS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), sound));
-    	return sound;
+        SOUND_EVENTS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), sound));
+        return sound;
     }
     
     public static final ArrayList<Pair<Identifier, SoundEvent>> SOUND_EVENTS = new ArrayList<>();

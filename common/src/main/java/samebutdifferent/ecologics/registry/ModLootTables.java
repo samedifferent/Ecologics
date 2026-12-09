@@ -8,5 +8,5 @@ import samebutdifferent.ecologics.Ecologics;
 
 public class ModLootTables 
 {
-	public static final ResourceKey<LootTable> PENGUIN_GROW = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "gameplay/penguin_grow"));
+    public static final ResourceKey<LootTable> PENGUIN_GROW = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "gameplay/penguin_grow"));
 }

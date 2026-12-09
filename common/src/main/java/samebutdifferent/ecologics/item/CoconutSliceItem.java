@@ -15,8 +15,8 @@ public class CoconutSliceItem extends Item
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
-        if (!pLevel.isClientSide()) {
+    public ItemStack finishUsingItem(ItemStack pStack, Level level, LivingEntity pLivingEntity) {
+        if (!level.isClientSide()) {
             if (pLivingEntity instanceof Player player) {
                 player.removeAllEffects();
                 ItemStack mainHandStack = player.getMainHandItem();
@@ -30,6 +30,6 @@ public class CoconutSliceItem extends Item
                 }
             }
         }
-        return super.finishUsingItem(pStack, pLevel, pLivingEntity);
+        return super.finishUsingItem(pStack, level, pLivingEntity);
     }
 }

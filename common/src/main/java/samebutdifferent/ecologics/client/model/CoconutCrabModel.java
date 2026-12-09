@@ -19,7 +19,7 @@ import samebutdifferent.ecologics.Ecologics;
 import samebutdifferent.ecologics.client.renderer.entity.state.CoconutCrabRenderState;
 
 public class CoconutCrabModel extends EntityModel<CoconutCrabRenderState> {
-	public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(false, 2.0F, 2.0F, Set.of("head"));
+    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(false, 2.0F, 2.0F, Set.of("head"));
     public static final ModelLayerLocation COCONUT_CRAB = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "coconut_crab"), "main");
     public static final ModelLayerLocation COCONUT_CRAB_BABY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "coconut_crab_baby"), "main");
     private final ModelPart root;
@@ -35,7 +35,7 @@ public class CoconutCrabModel extends EntityModel<CoconutCrabRenderState> {
     private final ModelPart leftClaw;
 
     public CoconutCrabModel(ModelPart root) {
-    	super(root);
+        super(root);
         this.root = root.getChild("root");
         this.head = this.root.getChild("head");
         this.shell = this.root.getChild("shell");
@@ -50,7 +50,7 @@ public class CoconutCrabModel extends EntityModel<CoconutCrabRenderState> {
     }
 
     @SuppressWarnings("unused")
-	public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
         PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create().texOffs(0, 24).addBox(-3.5F, -9.0F, -4.0F, 7.0F, 5.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
@@ -71,7 +71,7 @@ public class CoconutCrabModel extends EntityModel<CoconutCrabRenderState> {
     }
     
     public static LayerDefinition createBaby() {
-    	return createBodyLayer().apply(BABY_TRANSFORMER);
+        return createBodyLayer().apply(BABY_TRANSFORMER);
     }
 
     @Override

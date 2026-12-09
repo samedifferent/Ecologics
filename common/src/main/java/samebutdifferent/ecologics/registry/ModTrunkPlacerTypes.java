@@ -14,14 +14,14 @@ import samebutdifferent.ecologics.worldgen.feature.trunkplacers.SlantedTrunkPlac
 public class ModTrunkPlacerTypes<P extends TrunkPlacer>
 {
     public static void init() {
-    	for (Pair<Identifier, TrunkPlacerType<?>> registry : TRUNK_PLACERS) {
-    		Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, TrunkPlacerType<?>> registry : TRUNK_PLACERS) {
+            Registry.register(BuiltInRegistries.TRUNK_PLACER_TYPE, registry.getA(), registry.getB());
+        }
     }
 
     public static <P extends TrunkPlacer> TrunkPlacerType<P> registerTrunkPlacerType(String name, TrunkPlacerType<P> trunk) {
-    	TRUNK_PLACERS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), trunk));
-    	return trunk;
+        TRUNK_PLACERS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), trunk));
+        return trunk;
     }
     
     public static final ArrayList<Pair<Identifier, TrunkPlacerType<?>>> TRUNK_PLACERS = new ArrayList<>();

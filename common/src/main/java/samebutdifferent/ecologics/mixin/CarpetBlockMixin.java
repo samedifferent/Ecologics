@@ -45,25 +45,25 @@ public abstract class CarpetBlockMixin extends Block {
     
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-    	BlockState blockstate = context.getLevel().getBlockState(context.getClickedPos());
-    	if (blockstate.is(ModBlocks.MOSS_LAYER)) {
+        BlockState blockstate = context.getLevel().getBlockState(context.getClickedPos());
+        if (blockstate.is(ModBlocks.MOSS_LAYER)) {
             int layers = blockstate.getValue(MossLayerBlock.LAYERS);
             if (layers + 1 < 8) {
-            	return blockstate.setValue(MossLayerBlock.LAYERS, Integer.valueOf(Math.min(8, layers + 1)));
+                return blockstate.setValue(MossLayerBlock.LAYERS, Integer.valueOf(Math.min(8, layers + 1)));
             }
             else {
-            	return blockstate.getBlock() == ModBlocks.PALE_MOSS_LAYER ? Blocks.PALE_MOSS_BLOCK.defaultBlockState() : Blocks.MOSS_BLOCK.defaultBlockState();
+                return blockstate.getBlock() == ModBlocks.PALE_MOSS_LAYER ? Blocks.PALE_MOSS_BLOCK.defaultBlockState() : Blocks.MOSS_BLOCK.defaultBlockState();
             }
-    	}
-    	return super.getStateForPlacement(context);
+        }
+        return super.getStateForPlacement(context);
     }
     
     /*@Inject(method = "getStateForPlacement(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("HEAD"), cancellable = true)
     private void injectGetState(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir) {
-    	BlockState blockstate = context.getLevel().getBlockState(context.getClickedPos());
-    	if (blockstate.is(ModBlocks.MOSS_LAYER)) {
+        BlockState blockstate = context.getLevel().getBlockState(context.getClickedPos());
+        if (blockstate.is(ModBlocks.MOSS_LAYER)) {
             int layers = blockstate.getValue(MossLayerBlock.LAYERS);
             cir.setReturnValue((blockstate).setValue(MossLayerBlock.LAYERS, Integer.valueOf(Math.min(8, layers + 1))));
-    	}
+        }
     }*/
 }

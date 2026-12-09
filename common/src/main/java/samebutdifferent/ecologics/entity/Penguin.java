@@ -117,8 +117,8 @@ public class Penguin extends Animal {
     // MOVEMENT
 
     @Override
-    protected PathNavigation createNavigation(Level pLevel) {
-        return new PenguinPathNavigation(this, pLevel);
+    protected PathNavigation createNavigation(Level level) {
+        return new PenguinPathNavigation(this, level);
     }
 
     @Override
@@ -246,7 +246,7 @@ public class Penguin extends Animal {
                     }
                     this.ticksSinceEaten = 0;
                 } else if (this.ticksSinceEaten > 560 && this.random.nextFloat() < 0.1f) {
-                	this.playEatingSound();
+                    this.playEatingSound();
                     this.level().broadcastEntityEvent(this, (byte)45);
                 }
             }
@@ -474,9 +474,9 @@ public class Penguin extends Animal {
     static class PenguinRandomSwimmingGoal extends RandomSwimmingGoal {
         private final Penguin penguin;
 
-        public PenguinRandomSwimmingGoal(Penguin pMob, double pSpeedModifier, int pInterval) {
-            super(pMob, pSpeedModifier, pInterval);
-            this.penguin = pMob;
+        public PenguinRandomSwimmingGoal(Penguin mob, double pSpeedModifier, int pInterval) {
+            super(mob, pSpeedModifier, pInterval);
+            this.penguin = mob;
         }
 
         @Override
@@ -530,9 +530,9 @@ public class Penguin extends Animal {
     static class PenguinMeleeAttackGoal extends MeleeAttackGoal {
         private final Penguin penguin;
 
-        public PenguinMeleeAttackGoal(Penguin pMob, double pSpeedModifier, boolean pFollowingTargetEvenIfNotSeen) {
-            super(pMob, pSpeedModifier, pFollowingTargetEvenIfNotSeen);
-            this.penguin = pMob;
+        public PenguinMeleeAttackGoal(Penguin mob, double pSpeedModifier, boolean pFollowingTargetEvenIfNotSeen) {
+            super(mob, pSpeedModifier, pFollowingTargetEvenIfNotSeen);
+            this.penguin = mob;
         }
 
         @Override

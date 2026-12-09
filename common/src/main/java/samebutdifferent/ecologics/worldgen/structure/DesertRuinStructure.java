@@ -16,22 +16,22 @@ import samebutdifferent.ecologics.worldgen.structure.structures.DesertRuinPieces
 
 public class DesertRuinStructure extends Structure 
 {
-	public static final MapCodec<DesertRuinStructure> CODEC = DesertPyramidStructure.simpleCodec(DesertRuinStructure::new);
-	
+    public static final MapCodec<DesertRuinStructure> CODEC = DesertPyramidStructure.simpleCodec(DesertRuinStructure::new);
+    
     public DesertRuinStructure(Structure.StructureSettings structureSettings) {
         super(structureSettings);
     }
 
-	@Override
-	public StructureType<?> type() {
-		return ModStructures.DESERT_RUIN;
-	}
+    @Override
+    public StructureType<?> type() {
+        return ModStructures.DESERT_RUIN;
+    }
 
-	@Override
-	protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-		return DesertRuinStructure.onTopOfChunkCenter(context, Heightmap.Types.WORLD_SURFACE_WG, structurePiecesBuilder -> this.generatePieces((StructurePiecesBuilder)structurePiecesBuilder, context));
-	}
-	
+    @Override
+    protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        return DesertRuinStructure.onTopOfChunkCenter(context, Heightmap.Types.WORLD_SURFACE_WG, structurePiecesBuilder -> this.generatePieces((StructurePiecesBuilder)structurePiecesBuilder, context));
+    }
+    
     private void generatePieces(StructurePiecesBuilder builder, Structure.GenerationContext context) {
         BlockPos blockPos = new BlockPos(context.chunkPos().getMinBlockX(), 90, context.chunkPos().getMinBlockZ());
         Rotation rotation = Rotation.getRandom(context.random());

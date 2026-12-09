@@ -6,8 +6,10 @@ import samebutdifferent.ecologics.Ecologics;
 
 public class PenguinRenderState extends HoldingEntityRenderState
 {
-	public static final Identifier DEFAULT_TEXTURE = Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "textures/entity/penguin.png");
-	public float slidingAnimationProgress = 0;
-	public float swimmingAnimationProgress = 0;
-	public boolean isPregnant;
+    public static final Identifier PENGUIN_LOCATION = Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "textures/entity/penguin/penguin.png");
+    public static final Identifier PENGUIN_BABY_LOCATION = Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "textures/entity/penguin/penguin_baby.png");
+
+    public float slidingAnimationProgress = 0;
+    public float swimmingAnimationProgress = 0;
+    public boolean isPregnant;
 }

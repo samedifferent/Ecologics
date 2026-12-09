@@ -3,8 +3,8 @@ package samebutdifferent.ecologics.entity.data;
 import net.minecraft.world.entity.animal.camel.Camel;
 
 public abstract class CamelChestDataHelper {
-	
-	private static IPlatformHandler handler;
+    
+    private static IPlatformHandler handler;
 
     public static void registerHandler(IPlatformHandler platformHandler) {
         handler = platformHandler;

@@ -17,7 +17,7 @@ public class ModSignBlockEntity extends SignBlockEntity
         return ModBlockEntityTypes.SIGN;
     }
     
-	@Override
+    @Override
     public boolean isValidBlockState(BlockState $$0) {
         return this.getType().isValid($$0);
     }

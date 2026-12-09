@@ -26,44 +26,44 @@ import samebutdifferent.ecologics.registry.ModTags;
 
 public class MapleSapCauldronBlock extends AbstractCauldronBlock
 {
-	public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 3);
-	
-	public MapleSapCauldronBlock(final BlockBehaviour.Properties properties, CauldronInteraction.Dispatcher dispatcher) {
-		super(properties, dispatcher);
-		this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, 3));
-	}
-	
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-    	super.createBlockStateDefinition(builder);
-        builder.add(LEVEL);
-    }
-	
-    @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean bool) {
-    	return Items.CAULDRON.getDefaultInstance();
+    public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 3);
+    
+    public MapleSapCauldronBlock(final BlockBehaviour.Properties properties, CauldronInteraction.Dispatcher dispatcher) {
+        super(properties, dispatcher);
+        this.registerDefaultState(this.stateDefinition.any().setValue(LEVEL, 3));
     }
     
-	@Override
-	public boolean isFull(BlockState state) {
-		return state.getValue(LEVEL) == 3;
-	}
-	
-	@Override
-	public boolean isRandomlyTicking(BlockState state) {
-		return state.getValue(LEVEL) > 1;
-	}
-	
-	@Override
-	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier, boolean isPrecise) {
-	   if (level instanceof ServerLevel && this.isOverHotBlock(level, pos)) {
-	       if (entity instanceof LivingEntity && !entity.fireImmune()) {
-	           entity.hurtServer((ServerLevel)level, level.damageSources().hotFloor(), 2.0F);
-	       }
-	   }
-	   super.entityInside(state, level, pos, entity, applier, isPrecise);
-	}
-	
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(LEVEL);
+    }
+    
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean bool) {
+        return Items.CAULDRON.getDefaultInstance();
+    }
+    
+    @Override
+    public boolean isFull(BlockState state) {
+        return state.getValue(LEVEL) == 3;
+    }
+    
+    @Override
+    public boolean isRandomlyTicking(BlockState state) {
+        return state.getValue(LEVEL) > 1;
+    }
+    
+    @Override
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier applier, boolean isPrecise) {
+       if (level instanceof ServerLevel && this.isOverHotBlock(level, pos)) {
+           if (entity instanceof LivingEntity && !entity.fireImmune()) {
+               entity.hurtServer((ServerLevel)level, level.damageSources().hotFloor(), 2.0F);
+           }
+       }
+       super.entityInside(state, level, pos, entity, applier, isPrecise);
+    }
+    
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (this.isOverHotBlock(level, pos) && random.nextFloat() < 0.4F) { // A reasonable boil speed.
@@ -109,14 +109,14 @@ public class MapleSapCauldronBlock extends AbstractCauldronBlock
             }
         }
     }
-	
-	private boolean isOverHotBlock(Level level, BlockPos pos) {
-		BlockState state = level.getBlockState(pos.below());
-		if (state.is(ModTags.BlockTags.CONDITIONALLY_HOT_BLOCKS) && state.hasProperty(BlockStateProperties.LIT)) {
-			return state.getValue(BlockStateProperties.LIT);
-		}
-		return level.getBlockState(pos.below()).is(ModTags.BlockTags.HOT_BLOCKS);
-	}
+    
+    private boolean isOverHotBlock(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos.below());
+        if (state.is(ModTags.BlockTags.CONDITIONALLY_HOT_BLOCKS) && state.hasProperty(BlockStateProperties.LIT)) {
+            return state.getValue(BlockStateProperties.LIT);
+        }
+        return level.getBlockState(pos.below()).is(ModTags.BlockTags.HOT_BLOCKS);
+    }
 
     @Override
     public boolean hasAnalogOutputSignal(BlockState state) {

@@ -14,15 +14,15 @@ import samebutdifferent.ecologics.effect.SlipperyMobEffect;
 public class ModMobEffects 
 {
     public static void init() {
-    	for (Pair<Identifier, MobEffect> registry : MOB_EFFECTS) {
-    		Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, MobEffect> registry : MOB_EFFECTS) {
+            Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, registry.getA(), registry.getB());
+        }
     }
     
     public static Holder<MobEffect> registerMobEffect(String name, MobEffect effect) {
-    	// MOB_EFFECTS.add(new Pair(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), effect));
-    	// return Holder.direct(effect);
-    	return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), effect);
+        // MOB_EFFECTS.add(new Pair(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), effect));
+        // return Holder.direct(effect);
+        return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), effect);
     }
 
     public static final ArrayList<Pair<Identifier, MobEffect>> MOB_EFFECTS = new ArrayList<>();

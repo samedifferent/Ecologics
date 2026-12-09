@@ -9,9 +9,9 @@ import samebutdifferent.ecologics.block.entity.ModHangingSignBlockEntity;
 
 public class ModCeilingHangingSignBlock extends CeilingHangingSignBlock
 {
-	public ModCeilingHangingSignBlock(WoodType type, Properties properties) {
-		super(type, properties);
-	}
+    public ModCeilingHangingSignBlock(WoodType type, Properties properties) {
+        super(type, properties);
+    }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

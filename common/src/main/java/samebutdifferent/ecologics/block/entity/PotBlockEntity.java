@@ -15,8 +15,8 @@ import samebutdifferent.ecologics.registry.ModBlockEntityTypes;
 public class PotBlockEntity extends BlockEntity implements Clearable {
     private NonNullList<ItemStack> items = NonNullList.withSize(9, ItemStack.EMPTY);
 
-    public PotBlockEntity(BlockPos pWorldPosition, BlockState pBlockState) {
-        super(ModBlockEntityTypes.POT, pWorldPosition, pBlockState);
+    public PotBlockEntity(BlockPos pWorldPosition, BlockState blockState) {
+        super(ModBlockEntityTypes.POT, pWorldPosition, blockState);
     }
 
     public NonNullList<ItemStack> getItems() {

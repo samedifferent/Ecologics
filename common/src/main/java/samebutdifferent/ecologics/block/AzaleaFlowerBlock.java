@@ -46,6 +46,6 @@ public class AzaleaFlowerBlock extends FlowerBlock implements BonemealableBlock
 
     @Override
     public void performBonemeal(ServerLevel serverWorld, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-    	ModTreeGrower.AZALEA.growTree(serverWorld, serverWorld.getChunkSource().getGenerator(), pos, state, random);
+        ModTreeGrower.AZALEA.growTree(serverWorld, serverWorld.getChunkSource().getGenerator(), pos, state, random);
     }
 }

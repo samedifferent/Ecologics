@@ -89,7 +89,7 @@ public class DesertRuinPieces {
             Rotation rotation2;
             BlockPos blockPos4;
             if (list.isEmpty() || (BoundingBox.fromCorners(blockPos4 = list.remove(random.nextInt(list.size())), StructureTemplate.transform(new BlockPos(5, 0, 6), Mirror.NONE, rotation2 = Rotation.getRandom(random), BlockPos.ZERO).offset(blockPos4))).intersects(boundingBox)) {
-            	continue;
+                continue;
             }
             DesertRuinPieces.addPiece(structureTemplateManager, blockPos4, rotation2, structurePieceAccessor, random, structure, 0.8f);
         }
@@ -112,7 +112,7 @@ public class DesertRuinPieces {
         Identifier Identifier = DesertRuinPieces.getRandomRuin(random);
         structurePieceAccessor.addPiece(new DesertRuinPiece(structureTemplateManager, Identifier, pos, rotation, integrity));
     }
-	
+    
     public static class DesertRuinPiece extends TemplateStructurePiece {
 
         private final float integrity;
@@ -126,7 +126,7 @@ public class DesertRuinPieces {
             super(ModStructurePieces.DESERT_RUIN, genDepth, structureTemplateManager, _ -> DesertRuinPiece.makeSettings(rotation, integrity));
             this.integrity = integrity;
         }
-    	
+        
         private static StructurePlaceSettings makeSettings(Rotation rotation, float integrity) {
             StructureProcessor structureProcessor = DESERT_RUIN_PROCESSOR;
             return new StructurePlaceSettings().setRotation(rotation).setMirror(Mirror.NONE).addProcessor(new BlockRotProcessor(integrity)).addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR).addProcessor(structureProcessor);
@@ -145,7 +145,7 @@ public class DesertRuinPieces {
             tag.putFloat("Integrity", this.integrity);
         }
 
-		@Override
+        @Override
         protected void handleDataMarker(String name, BlockPos pos, ServerLevelAccessor level, RandomSource random, BoundingBox box) {
             Husk husk;
             if ("chest".equals(name)) {
@@ -155,9 +155,9 @@ public class DesertRuinPieces {
                     ((ChestBlockEntity)blockEntity).setLootTable(BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_COMMON, random.nextLong());
                 }
             } else if ("husk".equals(name) && (husk = EntityTypes.HUSK.create(level.getLevel(), EntitySpawnReason.STRUCTURE)) != null) {
-            	husk.setPersistenceRequired();
-            	husk.snapTo(pos, 0.0f, 0.0f);
-            	husk.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
+                husk.setPersistenceRequired();
+                husk.snapTo(pos, 0.0f, 0.0f);
+                husk.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
                 level.addFreshEntityWithPassengers((Entity)husk);
                 if (pos.getY() > level.getSeaLevel()) {
                     level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
@@ -204,6 +204,6 @@ public class DesertRuinPieces {
             y--; // Push it down one block so the ruins generate flush to the sand.
             return y;
         }
-		
+        
     }
 }

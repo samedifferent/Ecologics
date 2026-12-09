@@ -49,16 +49,16 @@ public class PricklyPearBlock extends CropBlock
     }
 
     @Override
-    public void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource pRandom) {
         if (pRandom.nextInt(3) != 0) {
-            super.randomTick(pState, pLevel, pPos, pRandom);
+            super.randomTick(state, level, pos, pRandom);
         }
 
     }
 
     @Override
-    protected int getBonemealAgeIncrease(Level pLevel) {
-        return super.getBonemealAgeIncrease(pLevel) / 3;
+    protected int getBonemealAgeIncrease(Level level) {
+        return super.getBonemealAgeIncrease(level) / 3;
     }
 
     @Override
@@ -67,18 +67,18 @@ public class PricklyPearBlock extends CropBlock
     }
 
     @Override
-    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        return SHAPE_BY_AGE[pState.getValue(AGE)];
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext pContext) {
+        return SHAPE_BY_AGE[state.getValue(AGE)];
     }
 
     @Override
-    protected boolean mayPlaceOn(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
-        return pState.is(Blocks.CACTUS);
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.is(Blocks.CACTUS);
     }
 
     @Override
-    public boolean canSurvive(BlockState pState, LevelReader pLevel, BlockPos pPos) {
-        BlockPos belowPos = pPos.below();
-        return this.mayPlaceOn(pLevel.getBlockState(belowPos), pLevel, belowPos);
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos belowPos = pos.below();
+        return this.mayPlaceOn(level.getBlockState(belowPos), level, belowPos);
     }
 }

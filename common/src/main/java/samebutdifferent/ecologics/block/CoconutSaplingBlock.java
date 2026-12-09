@@ -9,15 +9,15 @@ import samebutdifferent.ecologics.registry.ModTags;
 
 public class CoconutSaplingBlock extends SaplingBlock 
 {
-	protected final TreeGrower treeGrower;
-	
+    protected final TreeGrower treeGrower;
+    
     public CoconutSaplingBlock(TreeGrower treeGrowerIn, Properties properties) {
         super(treeGrowerIn, properties);
         this.treeGrower = treeGrowerIn;
     }
 
     @Override
-    protected boolean mayPlaceOn(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
-    	return pState.is(ModTags.BlockTags.COCONUT_PLANTABLE_ON);
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.is(ModTags.BlockTags.COCONUT_PLANTABLE_ON);
     }
 }

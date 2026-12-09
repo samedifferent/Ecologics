@@ -14,14 +14,14 @@ import samebutdifferent.ecologics.worldgen.feature.foliageplacers.CoconutFoliage
 public class ModFoliagePlacerTypes
 {
     public static void init() {
-    	for (Pair<Identifier, FoliagePlacerType<?>> registry : FOLIAGE_PLACERS) {
-    		Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, FoliagePlacerType<?>> registry : FOLIAGE_PLACERS) {
+            Registry.register(BuiltInRegistries.FOLIAGE_PLACER_TYPE, registry.getA(), registry.getB());
+        }
     }
     
     public static <P extends FoliagePlacer> FoliagePlacerType<P> registerFoliagePlacerType(String name, FoliagePlacerType<P> foliage) {
-    	FOLIAGE_PLACERS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), foliage));
-    	return foliage;
+        FOLIAGE_PLACERS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), foliage));
+        return foliage;
     }
 
     public static final ArrayList<Pair<Identifier, FoliagePlacerType<?>>> FOLIAGE_PLACERS = new ArrayList<>();

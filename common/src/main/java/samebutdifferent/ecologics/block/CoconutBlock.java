@@ -51,7 +51,7 @@ public class CoconutBlock extends Block implements SimpleWaterloggedBlock
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-    	FluidState fluidstate = context.getLevel().getFluidState(context.getClickedPos());
+        FluidState fluidstate = context.getLevel().getFluidState(context.getClickedPos());
         return super.getStateForPlacement(context).setValue(WATERLOGGED, Boolean.valueOf(fluidstate.getType() == Fluids.WATER));
     }
     
@@ -62,7 +62,7 @@ public class CoconutBlock extends Block implements SimpleWaterloggedBlock
     
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-    	builder.add(WATERLOGGED);
+        builder.add(WATERLOGGED);
     }
     
     @Override

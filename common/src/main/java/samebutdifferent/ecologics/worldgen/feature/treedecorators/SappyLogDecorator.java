@@ -17,19 +17,19 @@ import samebutdifferent.ecologics.registry.ModTreeDecoratorTypes;
 
 public class SappyLogDecorator extends TreeDecorator
 {
-	public static final MapCodec<SappyLogDecorator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(ExtraCodecs.NON_NEGATIVE_FLOAT.optionalFieldOf("probability", 1.0F).forGetter(p -> p.probability), BlockStateProvider.CODEC.fieldOf("block_state_provider").forGetter(p -> p.blockStateProvider)).apply(i, SappyLogDecorator::new));
-	private final float probability;
-	private final Holder<BlockStateProvider> blockStateProvider;
-	
+    public static final MapCodec<SappyLogDecorator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(ExtraCodecs.NON_NEGATIVE_FLOAT.optionalFieldOf("probability", 1.0F).forGetter(p -> p.probability), BlockStateProvider.CODEC.fieldOf("block_state_provider").forGetter(p -> p.blockStateProvider)).apply(i, SappyLogDecorator::new));
+    private final float probability;
+    private final Holder<BlockStateProvider> blockStateProvider;
+    
     public SappyLogDecorator(final float probability, final Holder<BlockStateProvider> blockStateProvider) {
         this.probability = probability;
         this.blockStateProvider = blockStateProvider;
     }
-	
-	@Override
-	protected TreeDecoratorType<?> type() {
-		return ModTreeDecoratorTypes.SAPPY_LOG_DECORATOR;
-	}
+    
+    @Override
+    protected TreeDecoratorType<?> type() {
+        return ModTreeDecoratorTypes.SAPPY_LOG_DECORATOR;
+    }
 
     @Override
     public void place(final TreeDecorator.Context context) {

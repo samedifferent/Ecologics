@@ -19,7 +19,7 @@ public class PenguinHeldItemLayer extends RenderLayer<PenguinRenderState, Pengui
 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector nodeCollector, int packedLight, PenguinRenderState penguin, float yRot, float xRot) {
-    	poseStack.pushPose();
+        poseStack.pushPose();
         this.getParentModel().head.translateAndRotate(poseStack);
         poseStack.translate(0.1f, -0.05f, -0.2f);
         poseStack.rotateDegrees(Axis.XP, 90F);

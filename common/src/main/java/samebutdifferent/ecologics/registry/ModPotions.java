@@ -14,13 +14,13 @@ import samebutdifferent.ecologics.Ecologics;
 public class ModPotions 
 {
     public static void init() {
-    	for (Pair<Identifier, Potion> registry : POTIONS) {
-    		Registry.register(BuiltInRegistries.POTION, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, Potion> registry : POTIONS) {
+            Registry.register(BuiltInRegistries.POTION, registry.getA(), registry.getB());
+        }
     }
     
     public static Holder<Potion> registerPotion(String name, Potion potion) {
-    	return Registry.registerForHolder(BuiltInRegistries.POTION, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), potion);
+        return Registry.registerForHolder(BuiltInRegistries.POTION, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), potion);
     }
     
     public static final ArrayList<Pair<Identifier, Potion>> POTIONS = new ArrayList<>();

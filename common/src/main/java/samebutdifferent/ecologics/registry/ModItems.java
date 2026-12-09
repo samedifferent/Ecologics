@@ -34,29 +34,29 @@ import samebutdifferent.ecologics.item.PricklyPearItem;
 import samebutdifferent.ecologics.item.SandcastleBlockItem;
 
 public class ModItems
-{	
+{    
     public static void init() {
-    	for (Triplet<Identifier, Block, Item.Properties> registry : ModBlocks.BLOCKS) {
-    		if (registry.getC() == null) {
-    			continue;
-    		}
-    		ModItems.registerItem(registry.getA().getPath(), new BlockItem(registry.getB(), registry.getC().setId(ResourceKey.create(Registries.ITEM, registry.getA()))));
-    	}
-       	for (Pair<Identifier, Item> registry : ITEMS) {
-    		Registry.register(BuiltInRegistries.ITEM, registry.getA(), registry.getB());
-    	}
+        for (Triplet<Identifier, Block, Item.Properties> registry : ModBlocks.BLOCKS) {
+            if (registry.getC() == null) {
+                continue;
+            }
+            ModItems.registerItem(registry.getA().getPath(), new BlockItem(registry.getB(), registry.getC().setId(ResourceKey.create(Registries.ITEM, registry.getA()))));
+        }
+           for (Pair<Identifier, Item> registry : ITEMS) {
+            Registry.register(BuiltInRegistries.ITEM, registry.getA(), registry.getB());
+        }
     }
     
     public static Item registerItem(String name, Item item) {
-    	ITEMS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), item));
-    	return item;
+        ITEMS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), item));
+        return item;
     }
     
     public static Item registerItem(String name, Function<Item.Properties, Item> itemFactory, Item.Properties properties) {
-    	ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name));
-    	Item item = itemFactory.apply(properties.setId(itemKey));
-    	ITEMS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), item));
-    	return item;
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name));
+        Item item = itemFactory.apply(properties.setId(itemKey));
+        ITEMS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), item));
+        return item;
     }
     
     public static final ArrayList<Pair<Identifier, Item>> ITEMS = new ArrayList<>();
@@ -79,7 +79,7 @@ public class ModItems
     public static final Item WALNUT = registerItem("walnut", Item::new, new Item.Properties().food(ModFoods.WALNUT, Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).hasConsumeParticles(true).build()));
     public static final Item MAPLE_SYRUP_BOTTLE = registerItem("maple_syrup_bottle", Item::new, new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).food(ModFoods.MAPLE_SYRUP_BOTTLE, ModConsumables.MAPLE_SYRUP_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE));
     public static final Item MAPLE_COOKIE = registerItem("maple_cookie", Item::new, new Item.Properties().food(ModFoods.MAPLE_COOKIE));
-    public static final Item MAPLE_PIE = registerItem("maple_pie", properties -> new MaplePieItem(ModBlocks.MAPLE_PIE, properties), new Item.Properties().food(ModFoods.MAPLE_PIE, ModConsumables.MAPLE_PIE));
+    public static final Item MAPLE_PIE = registerItem("maple_pie", properties -> new MaplePieItem(ModBlocks.MAPLE_PIE, properties), new Item.Properties().food(ModFoods.MAPLE_PIE, ModConsumables.MAPLE_PIE).useItemDescriptionPrefix());
     
     // Spawn Eggs
     public static final Item COCONUT_CRAB_SPAWN_EGG = registerItem("coconut_crab_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntityTypes.COCONUT_CRAB));

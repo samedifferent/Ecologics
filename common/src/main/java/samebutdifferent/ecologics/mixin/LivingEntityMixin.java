@@ -14,8 +14,8 @@ import samebutdifferent.ecologics.registry.ModMobEffects;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity {
-    public LivingEntityMixin(EntityType<?> pEntityType, Level pLevel) {
-        super(pEntityType, pLevel);
+    public LivingEntityMixin(EntityType<?> pEntityType, Level level) {
+        super(pEntityType, level);
     }
 
     //TODO: Update this.

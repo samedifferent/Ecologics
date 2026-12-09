@@ -19,7 +19,7 @@ import samebutdifferent.ecologics.Ecologics;
 import samebutdifferent.ecologics.client.renderer.entity.state.PenguinRenderState;
 
 public class PenguinModel extends EntityModel<PenguinRenderState> {
-	public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 4.75F, 0.0F, 1.5F, 2.0F, 24.0F, Set.of("head"));
+    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 4.75F, 0.0F, 1.5F, 2.0F, 24.0F, Set.of("head"));
     public static final ModelLayerLocation PENGUIN = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "penguin"), "main");
     public static final ModelLayerLocation PENGUIN_BABY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "penguin_baby"), "main");
     private final ModelPart body;
@@ -31,7 +31,7 @@ public class PenguinModel extends EntityModel<PenguinRenderState> {
     private final ModelPart rightFoot;
 
     public PenguinModel(ModelPart root) {
-    	super(root);
+        super(root);
         //super(true, 4.75F, 0.0F, 1.5f, 2.0f, 24.0f);
         this.body = root.getChild("body");
         this.head = root.getChild("head");
@@ -58,7 +58,7 @@ public class PenguinModel extends EntityModel<PenguinRenderState> {
     }
 
     public static LayerDefinition createBaby() {
-    	return createBodyLayer().apply(BABY_TRANSFORMER);
+        return createBodyLayer().apply(BABY_TRANSFORMER);
     }
 
     @Override

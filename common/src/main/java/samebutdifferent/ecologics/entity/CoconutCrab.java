@@ -66,10 +66,10 @@ public class CoconutCrab extends Animal implements NeutralMob {
 
     @Nullable
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pMob) {
-    	CoconutCrab crab = ModEntityTypes.COCONUT_CRAB.create(pLevel, EntitySpawnReason.BREEDING);
-    	crab.setHasCoconut(false);
-    	return crab;
+    public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mob) {
+        CoconutCrab crab = ModEntityTypes.COCONUT_CRAB.create(level, EntitySpawnReason.BREEDING);
+        crab.setHasCoconut(false);
+        return crab;
     }
 
     @Override
@@ -118,10 +118,10 @@ public class CoconutCrab extends Animal implements NeutralMob {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         if (itemstack.is(ModBlocks.COCONUT.asItem()) && !this.hasCoconut()) {
-        	this.setHasCoconut(true);
-        	if (!player.isCreative()) { 
-        		itemstack.shrink(1);
-        	}
+            this.setHasCoconut(true);
+            if (!player.isCreative()) { 
+                itemstack.shrink(1);
+            }
             return InteractionResult.SUCCESS;
         } else {
             return super.mobInteract(player, hand);
@@ -133,9 +133,9 @@ public class CoconutCrab extends Animal implements NeutralMob {
         this.stopBeingAngry();
         this.playCoconutSmashSound();
         if (this.level() instanceof ServerLevel serverlevel && serverlevel.getGameRules().get(GameRules.MOB_DROPS)) {
-	        ItemEntity itementity = new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), new ItemStack(ModItems.COCONUT_SLICE, 2));
-	        itementity.setDefaultPickUpDelay();
-	        this.level().addFreshEntity(itementity);
+            ItemEntity itementity = new ItemEntity(this.level(), this.getX(), this.getY(), this.getZ(), new ItemStack(ModItems.COCONUT_SLICE, 2));
+            itementity.setDefaultPickUpDelay();
+            this.level().addFreshEntity(itementity);
         }
     }
 
@@ -206,7 +206,7 @@ public class CoconutCrab extends Animal implements NeutralMob {
     }
 
     @Override
-    protected void playStepSound(BlockPos pPos, BlockState pBlock) {
+    protected void playStepSound(BlockPos pos, BlockState pBlock) {
         this.playSound(SoundEvents.SPIDER_STEP, 0.15F, 1.0F);
     }
 
@@ -243,9 +243,9 @@ public class CoconutCrab extends Animal implements NeutralMob {
     static class CrabMeleeAttackGoal extends MeleeAttackGoal {
         private final CoconutCrab crab;
 
-        public CrabMeleeAttackGoal(CoconutCrab pMob, double pSpeedModifier, boolean pFollowingTargetEvenIfNotSeen) {
-            super(pMob, pSpeedModifier, pFollowingTargetEvenIfNotSeen);
-            this.crab = pMob;
+        public CrabMeleeAttackGoal(CoconutCrab mob, double pSpeedModifier, boolean pFollowingTargetEvenIfNotSeen) {
+            super(mob, pSpeedModifier, pFollowingTargetEvenIfNotSeen);
+            this.crab = mob;
         }
 
         @Override
@@ -267,9 +267,9 @@ public class CoconutCrab extends Animal implements NeutralMob {
     static class CrabHurtByTargetGoal extends HurtByTargetGoal {
         private final CoconutCrab crab;
 
-        public CrabHurtByTargetGoal(CoconutCrab pMob) {
-            super(pMob);
-            this.crab = pMob;
+        public CrabHurtByTargetGoal(CoconutCrab mob) {
+            super(mob);
+            this.crab = mob;
         }
 
         @Override
@@ -286,9 +286,9 @@ public class CoconutCrab extends Animal implements NeutralMob {
     static class CrabAvoidGoal<T extends LivingEntity> extends AvoidEntityGoal<T> {
         private final CoconutCrab crab;
 
-        public CrabAvoidGoal(CoconutCrab pMob, Class<T> pEntityClassToAvoid, float pMaxDistance, double pWalkSpeedModifier, double pSprintSpeedModifier) {
-            super(pMob, pEntityClassToAvoid, pMaxDistance, pWalkSpeedModifier, pSprintSpeedModifier, EntitySelector.NO_SPECTATORS::test);
-            this.crab = pMob;
+        public CrabAvoidGoal(CoconutCrab mob, Class<T> pEntityClassToAvoid, float pMaxDistance, double pWalkSpeedModifier, double pSprintSpeedModifier) {
+            super(mob, pEntityClassToAvoid, pMaxDistance, pWalkSpeedModifier, pSprintSpeedModifier, EntitySelector.NO_SPECTATORS::test);
+            this.crab = mob;
         }
 
         @Override

@@ -6,8 +6,8 @@ import samebutdifferent.ecologics.block.MapleSapCauldronBlock;
 
 public class MapleSapCauldronTintSource implements BlockTintSource
 {
-	@Override
-	public int color(BlockState state) {
+    @Override
+    public int color(BlockState state) {
         int sapLevel = state.getValue(MapleSapCauldronBlock.LEVEL);
         switch (sapLevel) {
             case 3:

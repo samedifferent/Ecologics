@@ -14,7 +14,7 @@ public class PricklyPearItem extends Item
     }
 
     @SuppressWarnings("deprecation")
-	@Override
+    @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
         if (livingEntity instanceof Player player) {
             if (player.hasEffect(MobEffects.WITHER)) {

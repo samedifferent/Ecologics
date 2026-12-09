@@ -8,16 +8,16 @@ import samebutdifferent.ecologics.registry.ModBlockEntityTypes;
 
 public class ModHangingSignBlockEntity extends HangingSignBlockEntity
 {
-	public ModHangingSignBlockEntity(BlockPos blockPos, BlockState blockState) {
-		super(blockPos, blockState);
-	}
+    public ModHangingSignBlockEntity(BlockPos blockPos, BlockState blockState) {
+        super(blockPos, blockState);
+    }
 
     @Override
     public BlockEntityType<?> getType() {
         return ModBlockEntityTypes.HANGING_SIGN;
     }
     
-	@Override
+    @Override
     public boolean isValidBlockState(BlockState $$0) {
         return this.getType().isValid($$0);
     }

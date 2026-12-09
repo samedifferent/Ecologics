@@ -22,14 +22,14 @@ import samebutdifferent.ecologics.entity.Squirrel;
 public class ModEntityTypes
 {
     public static void init() {
-    	for (Pair<Identifier, EntityType<?>> registry : ENTITY_TYPES) {
-    		Registry.register(BuiltInRegistries.ENTITY_TYPE, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, EntityType<?>> registry : ENTITY_TYPES) {
+            Registry.register(BuiltInRegistries.ENTITY_TYPE, registry.getA(), registry.getB());
+        }
     }
     
     public static <T extends EntityType<?>> T registerEntityType(String name, T entity) {
-    	ENTITY_TYPES.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), entity));
-    	return entity;
+        ENTITY_TYPES.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), entity));
+        return entity;
     }
     
     public static final ArrayList<Pair<Identifier, EntityType<?>>> ENTITY_TYPES = new ArrayList<>();

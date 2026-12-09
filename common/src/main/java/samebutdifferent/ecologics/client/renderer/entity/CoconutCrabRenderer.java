@@ -20,13 +20,13 @@ public class CoconutCrabRenderer extends AgeableMobRenderer<CoconutCrab, Coconut
         return Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "textures/entity/coconut_crab.png");
     }
 
-	@Override
-	public CoconutCrabRenderState createRenderState() {
-		return new CoconutCrabRenderState();
-	}
-	
-	public void extractRenderState(CoconutCrab $$0, CoconutCrabRenderState $$1, float $$2) {
-		super.extractRenderState($$0, $$1, $$2);
-		$$1.hasCoconut = $$0.hasCoconut();
-	}
+    @Override
+    public CoconutCrabRenderState createRenderState() {
+        return new CoconutCrabRenderState();
+    }
+    
+    public void extractRenderState(CoconutCrab entity, CoconutCrabRenderState renderState, float partialTicks) {
+        super.extractRenderState(entity, renderState, partialTicks);
+        renderState.hasCoconut = entity.hasCoconut();
+    }
 }

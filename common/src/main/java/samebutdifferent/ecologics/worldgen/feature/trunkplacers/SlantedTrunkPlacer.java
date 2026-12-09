@@ -33,16 +33,16 @@ public class SlantedTrunkPlacer extends TrunkPlacer
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel pLevel, BiConsumer<BlockPos, BlockState> pBlockSetter, RandomSource pRandom, int pFreeTreeHeight, BlockPos pPos, TreeFeature tree) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> pBlockSetter, RandomSource pRandom, int pFreeTreeHeight, BlockPos pos, TreeFeature tree) {
         Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(pRandom);
-        BlockPos.MutableBlockPos mutableBlockPos = pPos.mutable();
-        placeLog(pLevel, pBlockSetter, pRandom, mutableBlockPos.relative(direction.getOpposite()), tree, (state) -> state.setValue(RotatedPillarBlock.AXIS, direction.getAxis()));
-        placeLog(pLevel, pBlockSetter, pRandom, mutableBlockPos.relative(pRandom.nextInt(2) == 0 ? direction.getClockWise() : direction.getCounterClockWise()), tree);
+        BlockPos.MutableBlockPos mutableBlockPos = pos.mutable();
+        placeLog(level, pBlockSetter, pRandom, mutableBlockPos.relative(direction.getOpposite()), tree, (state) -> state.setValue(RotatedPillarBlock.AXIS, direction.getAxis()));
+        placeLog(level, pBlockSetter, pRandom, mutableBlockPos.relative(pRandom.nextInt(2) == 0 ? direction.getClockWise() : direction.getCounterClockWise()), tree);
         for (int i = 0; i < pFreeTreeHeight; i++) {
             if (pRandom.nextFloat() < 0.4F && i > 2) {
                 mutableBlockPos.move(direction);
             }
-            placeLog(pLevel, pBlockSetter, pRandom, mutableBlockPos, tree);
+            placeLog(level, pBlockSetter, pRandom, mutableBlockPos, tree);
             mutableBlockPos.move(Direction.UP);
         }
 

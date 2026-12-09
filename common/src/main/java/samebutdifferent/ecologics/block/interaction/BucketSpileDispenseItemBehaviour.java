@@ -21,18 +21,18 @@ import samebutdifferent.ecologics.registry.ModItems;
 
 public class BucketSpileDispenseItemBehaviour extends OptionalDispenseItemBehavior 
 {
-	private final DefaultDispenseItemBehavior defaultDispense = new DefaultDispenseItemBehavior();
-	private final DispenseItemBehavior vanillaFallback;
-	
+    private final DefaultDispenseItemBehavior defaultDispense = new DefaultDispenseItemBehavior();
+    private final DispenseItemBehavior vanillaFallback;
+    
     public BucketSpileDispenseItemBehaviour(DispenseItemBehavior vanillaBehavior) {
         this.vanillaFallback = vanillaBehavior;
     }
-	
+    
     @Override
     protected ItemStack execute(BlockSource blockSource, ItemStack stack) {
         ServerLevel level = blockSource.level();
         if (level.isClientSide()) {
-        	return stack;
+            return stack;
         }
 
         Direction facing = blockSource.state().getValue(DispenserBlock.FACING);
@@ -76,7 +76,7 @@ public class BucketSpileDispenseItemBehaviour extends OptionalDispenseItemBehavi
         if (blockState.is(ModBlocks.SPILE)) {
             boolean hasBucket = blockState.getValue(SpileBlock.HAS_BUCKET);
             if (hasBucket) {
-            	boolean isFull = blockState.getValue(SpileBlock.FULLNESS) >= 3;
+                boolean isFull = blockState.getValue(SpileBlock.FULLNESS) >= 3;
                 level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
                 BlockState newState = blockState.setValue(SpileBlock.FULLNESS, 0);
                 if (!chainedSwap) {
@@ -93,7 +93,7 @@ public class BucketSpileDispenseItemBehaviour extends OptionalDispenseItemBehavi
     private static boolean tryPlaceSpileBucket(BlockSource blockSource, ServerLevel level, BlockPos pos) {
         BlockState blockState = level.getBlockState(pos);
         if (blockState.is(ModBlocks.SPILE)) {
-        	boolean hasBucket = blockState.getValue(SpileBlock.HAS_BUCKET);
+            boolean hasBucket = blockState.getValue(SpileBlock.HAS_BUCKET);
             if (!hasBucket) {
                 level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
                 level.setBlockAndUpdate(pos, blockState.setValue(SpileBlock.HAS_BUCKET, true));

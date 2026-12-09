@@ -26,23 +26,23 @@ public class EcologicsClient {
     public static final ModelLayerLocation WALNUT_CHEST_BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "chest_boat/walnut"), "main");
     public static final ModelLayerLocation MAPLE_BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "boat/maple"), "main");
     public static final ModelLayerLocation MAPLE_CHEST_BOAT = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "chest_boat/maple"), "main");
-	
+    
     public static void init() {
         // Entity Renderers
-    	EntityRenderers.register(ModEntityTypes.COCONUT_CRAB, CoconutCrabRenderer::new);
-    	EntityRenderers.register(ModEntityTypes.PENGUIN, PenguinRenderer::new);
-    	EntityRenderers.register(ModEntityTypes.SQUIRREL, SquirrelRenderer::new);
+        EntityRenderers.register(ModEntityTypes.COCONUT_CRAB, CoconutCrabRenderer::new);
+        EntityRenderers.register(ModEntityTypes.PENGUIN, PenguinRenderer::new);
+        EntityRenderers.register(ModEntityTypes.SQUIRREL, SquirrelRenderer::new);
 
-    	EntityRenderers.register(ModEntityTypes.AZALEA_BOAT, context -> new BoatRenderer(context, AZALEA_BOAT));
-    	EntityRenderers.register(ModEntityTypes.AZALEA_CHEST_BOAT, context -> new BoatRenderer(context, AZALEA_CHEST_BOAT));
-    	EntityRenderers.register(ModEntityTypes.FLOWERING_AZALEA_BOAT, context -> new BoatRenderer(context, FLOWERING_AZALEA_BOAT));
-    	EntityRenderers.register(ModEntityTypes.FLOWERING_AZALEA_CHEST_BOAT, context -> new BoatRenderer(context, FLOWERING_AZALEA_CHEST_BOAT));
-    	EntityRenderers.register(ModEntityTypes.COCONUT_BOAT, context -> new BoatRenderer(context, COCONUT_BOAT));
-    	EntityRenderers.register(ModEntityTypes.COCONUT_CHEST_BOAT, context -> new BoatRenderer(context, COCONUT_CHEST_BOAT));
-    	EntityRenderers.register(ModEntityTypes.WALNUT_BOAT, context -> new BoatRenderer(context, WALNUT_BOAT));
-    	EntityRenderers.register(ModEntityTypes.WALNUT_CHEST_BOAT, context -> new BoatRenderer(context, WALNUT_CHEST_BOAT));
-    	EntityRenderers.register(ModEntityTypes.MAPLE_BOAT, context -> new BoatRenderer(context, MAPLE_BOAT));
-    	EntityRenderers.register(ModEntityTypes.MAPLE_CHEST_BOAT, context -> new BoatRenderer(context, MAPLE_CHEST_BOAT));
+        EntityRenderers.register(ModEntityTypes.AZALEA_BOAT, context -> new BoatRenderer(context, AZALEA_BOAT));
+        EntityRenderers.register(ModEntityTypes.AZALEA_CHEST_BOAT, context -> new BoatRenderer(context, AZALEA_CHEST_BOAT));
+        EntityRenderers.register(ModEntityTypes.FLOWERING_AZALEA_BOAT, context -> new BoatRenderer(context, FLOWERING_AZALEA_BOAT));
+        EntityRenderers.register(ModEntityTypes.FLOWERING_AZALEA_CHEST_BOAT, context -> new BoatRenderer(context, FLOWERING_AZALEA_CHEST_BOAT));
+        EntityRenderers.register(ModEntityTypes.COCONUT_BOAT, context -> new BoatRenderer(context, COCONUT_BOAT));
+        EntityRenderers.register(ModEntityTypes.COCONUT_CHEST_BOAT, context -> new BoatRenderer(context, COCONUT_CHEST_BOAT));
+        EntityRenderers.register(ModEntityTypes.WALNUT_BOAT, context -> new BoatRenderer(context, WALNUT_BOAT));
+        EntityRenderers.register(ModEntityTypes.WALNUT_CHEST_BOAT, context -> new BoatRenderer(context, WALNUT_CHEST_BOAT));
+        EntityRenderers.register(ModEntityTypes.MAPLE_BOAT, context -> new BoatRenderer(context, MAPLE_BOAT));
+        EntityRenderers.register(ModEntityTypes.MAPLE_CHEST_BOAT, context -> new BoatRenderer(context, MAPLE_CHEST_BOAT));
 
         // Block Entity Renderers
         BlockEntityRenderers.register(ModBlockEntityTypes.SIGN, StandingSignRenderer::new);

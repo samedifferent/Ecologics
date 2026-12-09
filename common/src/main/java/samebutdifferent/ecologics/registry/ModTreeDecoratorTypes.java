@@ -14,14 +14,14 @@ import samebutdifferent.ecologics.worldgen.feature.treedecorators.SappyLogDecora
 public class ModTreeDecoratorTypes<P extends TreeDecorator>
 {
     public static void init() {
-    	for (Pair<Identifier, TreeDecoratorType<?>> registry : TREE_DECORATORS) {
-    		Registry.register(BuiltInRegistries.TREE_DECORATOR_TYPE, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, TreeDecoratorType<?>> registry : TREE_DECORATORS) {
+            Registry.register(BuiltInRegistries.TREE_DECORATOR_TYPE, registry.getA(), registry.getB());
+        }
     }
 
     public static <P extends TreeDecorator> TreeDecoratorType<P> registerTreeDecoratorType(String name, TreeDecoratorType<P> decorator) {
-    	TREE_DECORATORS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), decorator));
-    	return decorator;
+        TREE_DECORATORS.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), decorator));
+        return decorator;
     }
     
     public static final ArrayList<Pair<Identifier, TreeDecoratorType<?>>> TREE_DECORATORS = new ArrayList<>();

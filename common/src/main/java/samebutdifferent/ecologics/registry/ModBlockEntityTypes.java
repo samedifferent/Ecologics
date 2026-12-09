@@ -16,14 +16,14 @@ import java.util.Set;
 public class ModBlockEntityTypes 
 {
     public static void init() {
-    	for (Pair<Identifier, BlockEntityType<?>> registry : BLOCK_ENTITY_TYPES) {
-    		Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, registry.getA(), registry.getB());
-    	}
+        for (Pair<Identifier, BlockEntityType<?>> registry : BLOCK_ENTITY_TYPES) {
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, registry.getA(), registry.getB());
+        }
     }
     
     public static <T extends BlockEntityType<?>> T registerBlockEntityType(String name, T blockentity) {
-    	BLOCK_ENTITY_TYPES.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), blockentity));
-    	return blockentity;
+        BLOCK_ENTITY_TYPES.add(new Pair<>(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, name), blockentity));
+        return blockentity;
     }
     
     public static final ArrayList<Pair<Identifier, BlockEntityType<?>>> BLOCK_ENTITY_TYPES = new ArrayList<>();
@@ -36,8 +36,8 @@ public class ModBlockEntityTypes
         ModBlocks.FLOWERING_AZALEA_SIGN, ModBlocks.FLOWERING_AZALEA_WALL_SIGN)
     ));
     public static final BlockEntityType<ModHangingSignBlockEntity> HANGING_SIGN = registerBlockEntityType("hanging_sign", new BlockEntityType<>(ModHangingSignBlockEntity::new,
-		Set.of(ModBlocks.COCONUT_HANGING_SIGN, ModBlocks.COCONUT_WALL_HANGING_SIGN,
-		ModBlocks.MAPLE_HANGING_SIGN, ModBlocks.MAPLE_WALL_HANGING_SIGN,
+        Set.of(ModBlocks.COCONUT_HANGING_SIGN, ModBlocks.COCONUT_WALL_HANGING_SIGN,
+        ModBlocks.MAPLE_HANGING_SIGN, ModBlocks.MAPLE_WALL_HANGING_SIGN,
         ModBlocks.WALNUT_HANGING_SIGN, ModBlocks.WALNUT_WALL_HANGING_SIGN,
         ModBlocks.AZALEA_HANGING_SIGN, ModBlocks.AZALEA_WALL_HANGING_SIGN,
         ModBlocks.FLOWERING_AZALEA_HANGING_SIGN, ModBlocks.FLOWERING_AZALEA_WALL_HANGING_SIGN)
