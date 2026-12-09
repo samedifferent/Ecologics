@@ -3,8 +3,6 @@ package samebutdifferent.ecologics.fabric;
 import java.util.HashMap;
 import java.util.Map;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
@@ -17,6 +15,8 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.VersionParsingException;
+import net.fabricmc.loader.api.metadata.version.VersionPredicate;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,10 +28,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
@@ -67,7 +69,6 @@ import samebutdifferent.ecologics.entity.data.CamelChestDataHelper;
 import samebutdifferent.ecologics.fabric.integration.RusticDelightCompat;
 import samebutdifferent.ecologics.fabric.integration.farmersdelight.FarmersDelightCompat;
 import samebutdifferent.ecologics.fabric.registry.CamelChestDataHelperFabric;
-import samebutdifferent.ecologics.fabric.registry.ModConfigFabric;
 import samebutdifferent.ecologics.fabric.registry.ModDataAttachments;
 import samebutdifferent.ecologics.registry.ModBlocks;
 import samebutdifferent.ecologics.registry.ModCreativeModeTabContents;
@@ -78,16 +79,17 @@ public class EcologicsFabric implements ModInitializer
 { 
     @Override
     public void onInitialize() {
-        AutoConfig.register(ModConfigFabric.class, GsonConfigSerializer::new);
-        updateConfig();
+        ConfigCommon.initializeConfigs();
         registerAdditionalModSupport();
         Ecologics.init();
         ModDataAttachments.init();
         registerEntityAttributes();
         registerEvents();
-        addFeatures();
-        replaceFeatures();
-        addSpawns();
+        if (shouldModifyBiomesLegacy()) {
+            addFeatures();
+            replaceFeatures();
+            addSpawns();
+        }
         addChestLoot();
         Ecologics.commonSetup();
         registerBlockTransforms();
@@ -200,67 +202,71 @@ public class EcologicsFabric implements ModInitializer
         });
     }
 
+    public boolean shouldModifyBiomesLegacy() {
+        try {
+            VersionPredicate predicate = VersionPredicate.parse("<0.166");
+            return predicate.test(FabricLoader.getInstance().getModContainer("fabric-api").get().getMetadata().getVersion());
+        }
+        catch(VersionParsingException e) {}
+        return false;
+    }
+
     public void addFeatures() {
-        ModConfigFabric config = AutoConfig.getConfigHolder(ModConfigFabric.class).getConfig();
-        if (config.beach.generateCoconutTrees) {
+        if (ConfigCommon.generateCoconutTrees.get()) {
             BiomeModifications.addFeature(
                 (biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.BEACH),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 getPlacedFeatureKey("coconut")
             );
         }
-        if (config.beach.generateSeashells) {
+        if (ConfigCommon.generateSeashells.get()) {
             BiomeModifications.addFeature(
                 (biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.BEACH),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 getPlacedFeatureKey("seashell")
             );
         }
-        if (config.snowy.generateThinIcePatches) {
+        if (ConfigCommon.generateThinIcePatches.get()) {
             BiomeModifications.addFeature(
                 (biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FROZEN_RIVER) || biomeSelector.getBiomeKey().equals(Biomes.FROZEN_OCEAN) || biomeSelector.getBiomeKey().equals(Biomes.SNOWY_PLAINS),
                 GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
                 getPlacedFeatureKey("disk_thin_ice")
             );
         }
-        if (config.desert.generatePricklyPears) {
+        if (ConfigCommon.generatePricklyPears.get()) {
             BiomeModifications.addFeature(
                 (biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DESERT),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 getPlacedFeatureKey("prickly_pear")
             );
         }
-        if (config.maple.generateMapleTrees) {
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("red_maple"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("red_maple_leaf_litter"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("orange_maple"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("orange_maple_leaf_litter"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("yellow_maple"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("yellow_maple_leaf_litter"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST) || biomeSelector.getBiomeKey().equals(Biomes.FLOWER_FOREST) || biomeSelector.getBiomeKey().equals(Biomes.WINDSWEPT_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("green_maple"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST) || biomeSelector.getBiomeKey().equals(Biomes.WINDSWEPT_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("green_maple_leaf_litter"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST) || biomeSelector.getBiomeKey().equals(Biomes.FLOWER_FOREST) || biomeSelector.getBiomeKey().equals(Biomes.WINDSWEPT_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("maple_bees"));
-            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST) || biomeSelector.getBiomeKey().equals(Biomes.FOREST) || biomeSelector.getBiomeKey().equals(Biomes.WINDSWEPT_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("fallen_maple_tree"));
+        /*if (ConfigCommon.generateNetherGoldOreVeins.get()) {
+            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.NETHER_WASTES), GenerationStep.Decoration.UNDERGROUND_ORES, getPlacedFeatureKey("ore_vein_nether_gold"));
+        }*/
+        if (ConfigCommon.generateMapleTrees.get()) {
+            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("trees_maple_green_leaf_litter"));
+            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FLOWER_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("trees_maple_green"));
+            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("trees_maple_autumnal_leaf_litter"));
+            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.WINDSWEPT_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("trees_maple_autumnal"));
+            BiomeModifications.addFeature((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.WINDSWEPT_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("trees_maple_green"));
         }
     }
 
     public void replaceFeatures() {
-        ModConfigFabric config = AutoConfig.getConfigHolder(ModConfigFabric.class).getConfig();
         BiomeModifications.create(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "remove_azalea_trees")).add(ModificationPhase.REPLACEMENTS, biomeSelectionContext -> (biomeSelectionContext.getBiomeKey().equals(Biomes.LUSH_CAVES)), (c) -> {
-            if (config.lushCaves.replaceAzaleaTree) {
+            if (ConfigCommon.replaceAzaleaTrees.get()) {
                 c.getGenerationSettings().removeFeature(CavePlacements.ROOTED_AZALEA_TREE);
                 c.getGenerationSettings().addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("rooted_azalea_tree"));
             }
-            if (config.lushCaves.generateSurfaceMoss) {
+            if (ConfigCommon.generateSurfaceMoss.get()) {
                 c.getGenerationSettings().removeFeature(CavePlacements.CLASSIC_VINES);
                 c.getGenerationSettings().addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("surface_moss_patch"));
             }
         });
         BiomeModifications.create(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "remove_oak_trees")).add(ModificationPhase.REPLACEMENTS, biomeSelectionContext -> (biomeSelectionContext.getBiomeKey().equals(Biomes.PLAINS)), (c) -> {
-            if (config.plains.generateWalnutTrees) {
+            if (ConfigCommon.generateWalnutTrees.get()) {
                 c.getGenerationSettings().removeFeature(VegetationPlacements.TREES_PLAINS);
-                c.getGenerationSettings().addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("walnut"));
-                c.getGenerationSettings().addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("fallen_walnut_tree"));
+                c.getGenerationSettings().addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, getPlacedFeatureKey("trees_plains"));
             }
         });
     }
@@ -268,18 +274,19 @@ public class EcologicsFabric implements ModInitializer
     public void addSpawns() {
     	SpawnPlacements.register(ModEntityTypes.PENGUIN, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Penguin::checkPenguinSpawnRules);
     	SpawnPlacements.register(ModEntityTypes.SQUIRREL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
-        ModConfigFabric config = AutoConfig.getConfigHolder(ModConfigFabric.class).getConfig();
-        if (config.snowy.spawnPenguins) {
-            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FROZEN_RIVER) || biomeSelector.getBiomeKey().equals(Biomes.FROZEN_OCEAN) || biomeSelector.getBiomeKey().equals(Biomes.SNOWY_PLAINS), MobCategory.CREATURE, ModEntityTypes.PENGUIN, 2, 4, 5);
+        if (ConfigCommon.spawnPenguins.get()) {
+            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FROZEN_RIVER) || biomeSelector.getBiomeKey().equals(Biomes.FROZEN_OCEAN) || biomeSelector.getBiomeKey().equals(Biomes.ICE_SPIKES) || biomeSelector.getBiomeKey().equals(Biomes.SNOWY_PLAINS) || biomeSelector.getBiomeKey().equals(Biomes.SNOWY_BEACH), MobCategory.CREATURE, ModEntityTypes.PENGUIN, 2, 4, 5);
         }
-        if (config.plains.spawnSquirrels) {
+        if (ConfigCommon.spawnSquirrels.get()) {
             BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.PLAINS), MobCategory.CREATURE, ModEntityTypes.SQUIRREL, 10, 2, 3);
+            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.hasTag(BiomeTags.IS_FOREST), MobCategory.CREATURE, ModEntityTypes.SQUIRREL, 10, 2, 3);
+            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.hasTag(BiomeTags.IS_TAIGA), MobCategory.CREATURE, ModEntityTypes.SQUIRREL, 10, 2, 3);
         }
-        if (config.misc.spawnFoxesinForests) {
-            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST), MobCategory.CREATURE, EntityTypes.FOX, 5, 2, 4);
+        if (ConfigCommon.spawnFoxesInForests.get()) {
+            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.hasTag(BiomeTags.IS_FOREST), MobCategory.CREATURE, EntityTypes.FOX, 5, 2, 4);
         }
-        if (config.misc.spawnRabbitsinForests) {
-            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.getBiomeKey().equals(Biomes.FOREST), MobCategory.CREATURE, EntityTypes.RABBIT, 15, 2, 4);
+        if (ConfigCommon.spawnRabbitsInForests.get()) {
+            BiomeModifications.addSpawn((biomeSelector) -> biomeSelector.hasTag(BiomeTags.IS_FOREST), MobCategory.CREATURE, EntityTypes.RABBIT, 15, 2, 4);
         }
     }
 
@@ -294,16 +301,5 @@ public class EcologicsFabric implements ModInitializer
 
     private ResourceKey<PlacedFeature> getPlacedFeatureKey(String key) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, key));
-    }
-    
-    public static void updateConfig() {
-    	ModConfigFabric config = AutoConfig.getConfigHolder(ModConfigFabric.class).getConfig();
-        ConfigCommon.setCoconutCrabSpawnChance(config.beach.coconutCrabSpawnChance);
-        ConfigCommon.setPricklyPearGrowthChance(config.desert.pricklyPearGrowthChance);
-        ConfigCommon.setCamelChestsEnabled(config.desert.camelChestsEnabled);
-        ConfigCommon.setReplaceAzaleaTree(config.lushCaves.replaceAzaleaTree);
-        ConfigCommon.setFoxesAttackSquirrels(config.plains.foxesAttackSquirrels);
-        ConfigCommon.setMapleSapDepletionChance(config.maple.mapleSapDepletionChance);
-        ConfigCommon.setUseVanillaTabs(config.misc.useVanillaCreativeTabs);
     }
 }
