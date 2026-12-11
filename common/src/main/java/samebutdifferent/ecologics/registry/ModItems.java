@@ -62,7 +62,7 @@ public class ModItems
     public static final ArrayList<Pair<Identifier, Item>> ITEMS = new ArrayList<>();
     
     // Miscellaneous
-    public static final Item CRAB_CLAW = registerItem("crab_claw", ShearsItem::new, new Item.Properties().durability(50).component(DataComponents.TOOL, ShearsItem.createToolProperties()));
+    public static final Item CRAB_CLAW = registerItem("crab_claw", ShearsItem::new, new Item.Properties().durability(50).delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties));
     public static final Item COCONUT_HUSK = registerItem("coconut_husk", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item PENGUIN_FEATHER = registerItem("penguin_feather", Item::new, new Item.Properties());
     public static final Item SANDCASTLE = registerItem("sandcastle", SandcastleBlockItem::new, new Item.Properties().stacksTo(16).useBlockDescriptionPrefix());
@@ -82,9 +82,9 @@ public class ModItems
     public static final Item MAPLE_PIE = registerItem("maple_pie", properties -> new MaplePieItem(ModBlocks.MAPLE_PIE, properties), new Item.Properties().food(ModFoods.MAPLE_PIE, ModConsumables.MAPLE_PIE).useItemDescriptionPrefix());
     
     // Spawn Eggs
-    public static final Item COCONUT_CRAB_SPAWN_EGG = registerItem("coconut_crab_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntityTypes.COCONUT_CRAB));
-    public static final Item PENGUIN_SPAWN_EGG = registerItem("penguin_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntityTypes.PENGUIN));
-    public static final Item SQUIRREL_SPAWN_EGG = registerItem("squirrel_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntityTypes.SQUIRREL));
+    public static final Item COCONUT_CRAB_SPAWN_EGG = registerItem("coconut_crab_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntityTypes.COCONUT_CRAB));
+    public static final Item PENGUIN_SPAWN_EGG = registerItem("penguin_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntityTypes.PENGUIN));
+    public static final Item SQUIRREL_SPAWN_EGG = registerItem("squirrel_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(ModEntityTypes.SQUIRREL));
     
     // Signs
     public static final Item COCONUT_SIGN = registerItem("coconut_sign", properties -> new StandingAndWallBlockItem(ModBlocks.COCONUT_SIGN, ModBlocks.COCONUT_WALL_SIGN, Direction.DOWN, properties), new Item.Properties().stacksTo(16).cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).useBlockDescriptionPrefix());
@@ -99,15 +99,15 @@ public class ModItems
     public static final Item MAPLE_HANGING_SIGN = registerItem("maple_hanging_sign", properties -> new HangingSignItem(ModBlocks.MAPLE_HANGING_SIGN, ModBlocks.MAPLE_WALL_HANGING_SIGN, properties), new Item.Properties().stacksTo(16).cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).useBlockDescriptionPrefix());
     
     // Boats
-    public static final Item COCONUT_BOAT = registerItem("coconut_boat", properties -> new BoatItem(ModEntityTypes.COCONUT_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item WALNUT_BOAT = registerItem("walnut_boat", properties -> new BoatItem(ModEntityTypes.WALNUT_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item AZALEA_BOAT = registerItem("azalea_boat", properties -> new BoatItem(ModEntityTypes.AZALEA_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item FLOWERING_AZALEA_BOAT = registerItem("flowering_azalea_boat", properties -> new BoatItem(ModEntityTypes.FLOWERING_AZALEA_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item MAPLE_BOAT = registerItem("maple_boat", properties -> new BoatItem(ModEntityTypes.MAPLE_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item COCONUT_CHEST_BOAT = registerItem("coconut_chest_boat", properties -> new BoatItem(ModEntityTypes.COCONUT_CHEST_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item WALNUT_CHEST_BOAT = registerItem("walnut_chest_boat", properties -> new BoatItem(ModEntityTypes.WALNUT_CHEST_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item AZALEA_CHEST_BOAT = registerItem("azalea_chest_boat", properties -> new BoatItem(ModEntityTypes.AZALEA_CHEST_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item FLOWERING_AZALEA_CHEST_BOAT = registerItem("flowering_azalea_chest_boat", properties -> new BoatItem(ModEntityTypes.FLOWERING_AZALEA_CHEST_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
-    public static final Item MAPLE_CHEST_BOAT = registerItem("maple_chest_boat", properties -> new BoatItem(ModEntityTypes.MAPLE_CHEST_BOAT, properties), new Item.Properties().stacksTo(1).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item COCONUT_BOAT = registerItem("coconut_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.COCONUT_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item WALNUT_BOAT = registerItem("walnut_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.WALNUT_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item AZALEA_BOAT = registerItem("azalea_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.AZALEA_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item FLOWERING_AZALEA_BOAT = registerItem("flowering_azalea_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.FLOWERING_AZALEA_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item MAPLE_BOAT = registerItem("maple_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.MAPLE_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item COCONUT_CHEST_BOAT = registerItem("coconut_chest_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.COCONUT_CHEST_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item WALNUT_CHEST_BOAT = registerItem("walnut_chest_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.WALNUT_CHEST_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item AZALEA_CHEST_BOAT = registerItem("azalea_chest_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.AZALEA_CHEST_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item FLOWERING_AZALEA_CHEST_BOAT = registerItem("flowering_azalea_chest_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.FLOWERING_AZALEA_CHEST_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
+    public static final Item MAPLE_CHEST_BOAT = registerItem("maple_chest_boat", properties -> new BoatItem(properties), new Item.Properties().stacksTo(1).spawns(ModEntityTypes.MAPLE_CHEST_BOAT).cookingFuel(ContextIntProviders.COOKING_TIME_BOATS));
 
 }

@@ -19,7 +19,7 @@ import samebutdifferent.ecologics.Ecologics;
 
 public class ModDataAttachments 
 {
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Ecologics.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Ecologics.MOD_ID);
 
     // Registers a synced boolean attachment with a default value of 'false'
     public static final Supplier<AttachmentType<Boolean>> CAMEL_HAS_CHEST = ATTACHMENTS.register("camel_has_chest", 

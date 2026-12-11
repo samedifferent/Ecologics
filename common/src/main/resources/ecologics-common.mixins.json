@@ -8,6 +8,7 @@
     "CarpetBlockMixin",
     "MossyCarpetBlockMixin",
     "DispenserBlockMixin",
+	"BrittleIceBlockMixin",
     "CamelMixin",
     "FoxMixin",
     "LivingEntityMixin"

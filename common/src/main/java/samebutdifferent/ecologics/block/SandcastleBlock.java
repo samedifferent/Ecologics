@@ -73,7 +73,7 @@ public class SandcastleBlock extends HorizontalDirectionalBlock
     private void destroySandcastle(Level level, BlockState state, BlockPos pos, Entity entity, int chance) {
         if (this.canBreakSandcastle(entity)) {
             if (!level.isClientSide() && level.getRandom().nextInt(chance) == 0) {
-                level.playSound(null, pos, SoundEvents.SAND_FALL, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.SAND.fallSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (state.getValue(EGGS_INSIDE) > 0) {
                     if (((ServerLevel)level).getGameRules().get(GameRules.BLOCK_DROPS)) {
                         Block.dropResources(state, level, pos);
@@ -123,7 +123,7 @@ public class SandcastleBlock extends HorizontalDirectionalBlock
                 level.setBlock(pos, state.setValue(HATCH, hatch + 1), 2);
             } else {
                 level.playSound(null, pos, SoundEvents.TURTLE_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
-                level.playSound(null, pos, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
+                level.playSound(null, pos, SoundEvents.SAND.breakSound().get(), SoundSource.BLOCKS, 0.7F, 0.9F + pRandom.nextFloat() * 0.2F);
                 level.removeBlock(pos, false);
 
                 for(int i = 0; i < state.getValue(EGGS_INSIDE); ++i) {

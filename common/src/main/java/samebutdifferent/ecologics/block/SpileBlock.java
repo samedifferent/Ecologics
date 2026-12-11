@@ -114,7 +114,7 @@ public class SpileBlock extends HorizontalDirectionalBlock implements SimpleWate
             } 
             else {
                 dropStack = new ItemStack(Items.BUCKET);
-                level.playSound(null, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.LANTERN.breakSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             // Safely give the item to the player or drop it if inventory is completely full
             if (!player.getInventory().add(dropStack)) {
@@ -201,7 +201,7 @@ public class SpileBlock extends HorizontalDirectionalBlock implements SimpleWate
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
     
     @Override

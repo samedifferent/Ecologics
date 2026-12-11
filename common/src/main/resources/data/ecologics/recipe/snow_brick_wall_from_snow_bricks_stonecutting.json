@@ -1,8 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "ecologics:snow_bricks",
+  "ingredient": "minecraft:snow_bricks",
   "result": { 
     "count": 1,
-    "id": "ecologics:snow_brick_wall"
+    "id": "minecraft:snow_brick_wall"
   }
 }

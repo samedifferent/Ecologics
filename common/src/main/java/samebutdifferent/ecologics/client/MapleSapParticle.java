@@ -16,7 +16,7 @@ public class MapleSapParticle extends SingleQuadParticle
 {
     private SimpleParticleType type;
 
-    protected MapleSapParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, TextureAtlasSprite sprite) {
+    protected MapleSapParticle(SimpleParticleType type, final ClientLevel level, final double x, final double y, final double z, final TextureAtlasSprite sprite) {
         super(level, x, y, z, sprite);
         this.xd *= 0.3F;
         this.yd = this.random.nextFloat() * -0.2F;

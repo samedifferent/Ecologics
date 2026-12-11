@@ -1,8 +1,5 @@
 package samebutdifferent.ecologics.client.model;
 
-import java.util.Set;
-
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -19,7 +16,6 @@ import samebutdifferent.ecologics.Ecologics;
 import samebutdifferent.ecologics.client.renderer.entity.state.SquirrelRenderState;
 
 public class SquirrelModel extends EntityModel<SquirrelRenderState> {
-    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 9.0F, 2.0F, Set.of("head"));
     public static final ModelLayerLocation SQUIRREL = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "squirrel"), "main");
     public static final ModelLayerLocation SQUIRREL_BABY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "squirrel_baby"), "main");
     private final ModelPart head;
@@ -70,7 +66,7 @@ public class SquirrelModel extends EntityModel<SquirrelRenderState> {
     }
     
     public static LayerDefinition createBaby() {
-        return createBodyLayer().apply(BABY_TRANSFORMER);
+        return createBodyLayer().apply(MeshTransformer.translating(0, 24, 0)).apply(MeshTransformer.scaled(0.5F));
     }
 
     @Override

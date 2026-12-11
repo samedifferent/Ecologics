@@ -14,19 +14,22 @@ description = '''
 Simple vanilla biome updates, with fun mobs, blocks, and more!
 '''
 
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
 [[mixins]]
 config = "ecologics-common.mixins.json"
 
 [[dependencies.ecologics]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4.0.16-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.ecologics]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4]"
+versionRange = "[26.4,27)"
 ordering = "NONE"
 side = "BOTH"

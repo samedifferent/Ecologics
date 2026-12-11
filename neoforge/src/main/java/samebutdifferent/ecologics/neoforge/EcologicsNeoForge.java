@@ -2,8 +2,10 @@ package samebutdifferent.ecologics.neoforge;
 
 import java.util.HashMap;
 import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -35,7 +37,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -55,7 +56,6 @@ import samebutdifferent.ecologics.block.interaction.MapleSapCauldronInteraction;
 import samebutdifferent.ecologics.config.ConfigCommon;
 import samebutdifferent.ecologics.entity.Penguin;
 import samebutdifferent.ecologics.entity.data.CamelChestDataHelper;
-import samebutdifferent.ecologics.neoforge.integration.farmersdelight.FarmersDelightCompat;
 import samebutdifferent.ecologics.neoforge.registry.CamelChestDataHelperNeoForge;
 import samebutdifferent.ecologics.neoforge.registry.ModDataAttachments;
 import samebutdifferent.ecologics.neoforge.registry.ModGlobalLootModifiers;
@@ -81,11 +81,9 @@ public class EcologicsNeoForge
 {
     public EcologicsNeoForge(IEventBus bus, ModContainer container) {
         ConfigCommon.initializeConfigs();
-        //container.registerConfig(ModConfig.Type.STARTUP, ConfigCommon.CONFIG);
 
         ModGlobalLootModifiers.GLM.register(bus);
         ModDataAttachments.ATTACHMENTS.register(bus);
-
         bus.addListener(this::registerEntityAttributes);
         bus.addListener(this::registerModContent);
         bus.addListener(this::registerSpawnPlacements);
@@ -108,12 +106,26 @@ public class EcologicsNeoForge
     }
 
     private void registerModContent(RegisterEvent event) {
-        if (ModList.get().isLoaded("farmersdelight") && Ecologics.farmersDelight == null) {
+        /*if (ModList.get().isLoaded("farmersdelight") && Ecologics.farmersDelight == null) {
             Ecologics.farmersDelight = new FarmersDelightCompat();
-        }
+        }*/
         event.register(Registries.SOUND_EVENT, _ -> { ModSoundEvents.init(); });
-        event.register(Registries.BLOCK, _ -> { ModBlocks.init(); });
-        event.register(Registries.ITEM, _ -> { ModItems.init(); });
+        event.register(Registries.BLOCK, _ -> { 
+            ModBlocks.init();
+            BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "thin_ice"), BuiltInRegistries.BLOCK.getKey(Blocks.BRITTLE_ICE));
+            BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_bricks"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICKS));
+            BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_stairs"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICK_STAIRS));
+            BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_slab"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICK_SLAB));
+            BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_wall"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICK_WALL));
+        });
+        event.register(Registries.ITEM, _ -> { 
+            ModItems.init(); 
+            BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "thin_ice"), BuiltInRegistries.ITEM.getKey(Items.BRITTLE_ICE));
+            BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_bricks"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICKS));
+            BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_stairs"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICK_STAIRS));
+            BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_slab"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICK_SLAB));
+            BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_wall"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICK_WALL));
+        });
         event.register(Registries.ENTITY_TYPE, _ -> { ModEntityTypes.init(); });
         event.register(Registries.BLOCK_ENTITY_TYPE, _ -> { ModBlockEntityTypes.init(); });
         event.register(Registries.FEATURE, _ -> { ModFeatures.init(); });
@@ -128,9 +140,9 @@ public class EcologicsNeoForge
         event.register(Registries.CREATIVE_MODE_TAB, helper -> {
             helper.register(ModCreativeModeTabContents.ECOLOGICS_TAB.identifier(), CreativeModeTab.builder().title(Component.translatable("itemGroup.ecologics.tab")).withTabsBefore(CreativeModeTabs.SPAWN_EGGS).icon(() -> { return new ItemStack(ModBlocks.COCONUT_LOG); }).build());
             ModCreativeModeTabContents.populateTabDatabase();
-            if (Ecologics.farmersDelight != null) {
+            /*if (Ecologics.farmersDelight != null) {
                 Ecologics.farmersDelight.registerCreativeTabContent();
-            }
+            }*/
         });
     }
 

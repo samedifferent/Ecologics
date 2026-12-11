@@ -70,7 +70,7 @@ public class SurfaceMossBlock extends MultifaceSpreadeableBlock implements Bonem
     @Override
     public FluidState getFluidState(BlockState state) {
         if (state.getValue(WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
         return super.getFluidState(state);
     }

@@ -442,7 +442,7 @@ public class Squirrel extends Animal
         protected void onReachedTarget(Level level) {
             if (squirrel.getMainHandItem().getItem() instanceof BlockItem item) {
                 level.setBlockAndUpdate(blockPos.above(), item.getBlock().defaultBlockState());
-                level.playSound(null, blockPos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
+                level.playSound(null, blockPos, SoundEvents.GRASS.placeSound().get(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
                 squirrel.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             }
         }

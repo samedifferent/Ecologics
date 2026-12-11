@@ -16,7 +16,6 @@ import samebutdifferent.ecologics.client.model.PenguinModel;
 import samebutdifferent.ecologics.client.model.SquirrelModel;
 import samebutdifferent.ecologics.registry.ModBlocks;
 import samebutdifferent.ecologics.registry.ModParticleTypes;
-
 public class EcologicsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {

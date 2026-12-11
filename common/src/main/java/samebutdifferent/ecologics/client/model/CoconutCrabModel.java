@@ -1,8 +1,5 @@
 package samebutdifferent.ecologics.client.model;
 
-import java.util.Set;
-
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -19,7 +16,6 @@ import samebutdifferent.ecologics.Ecologics;
 import samebutdifferent.ecologics.client.renderer.entity.state.CoconutCrabRenderState;
 
 public class CoconutCrabModel extends EntityModel<CoconutCrabRenderState> {
-    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(false, 2.0F, 2.0F, Set.of("head"));
     public static final ModelLayerLocation COCONUT_CRAB = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "coconut_crab"), "main");
     public static final ModelLayerLocation COCONUT_CRAB_BABY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "coconut_crab_baby"), "main");
     private final ModelPart root;
@@ -71,7 +67,7 @@ public class CoconutCrabModel extends EntityModel<CoconutCrabRenderState> {
     }
     
     public static LayerDefinition createBaby() {
-        return createBodyLayer().apply(BABY_TRANSFORMER);
+    	return createBodyLayer().apply(MeshTransformer.translating(0, 24, 0)).apply(MeshTransformer.scaled(0.5F));
     }
 
     @Override

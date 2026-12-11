@@ -20,8 +20,8 @@ dependencies {
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}", {
         exclude module: "fabric-api"
     }
-	implementation "maven.modrinth:7vxePowz:hTNvMewX"
-    implementation "maven.modrinth:foa4fGIH:ietejMuZ"
+	// implementation "maven.modrinth:7vxePowz:hTNvMewX"
+    // implementation "maven.modrinth:foa4fGIH:ietejMuZ"
     implementation project(":common")
 }
 repositories {

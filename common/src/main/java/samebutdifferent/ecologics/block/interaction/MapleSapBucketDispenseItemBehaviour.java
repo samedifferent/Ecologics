@@ -1,8 +1,10 @@
 package samebutdifferent.ecologics.block.interaction;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -13,25 +15,31 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import samebutdifferent.ecologics.block.MapleSapCauldronBlock;
 import samebutdifferent.ecologics.registry.ModBlocks;
 
-public class MapleSapBucketDispenseItemBehaviour extends OptionalDispenseItemBehavior 
+public class MapleSapBucketDispenseItemBehaviour implements DispenseBehavior 
 {
-    private ItemStack emptyLiquid(BlockSource blockSource, ItemStack originalItemStack, ItemStack targetItemStack) {
+    public static final MapleSapBucketDispenseItemBehaviour INSTANCE = new MapleSapBucketDispenseItemBehaviour();
+    public static final MapCodec<MapleSapBucketDispenseItemBehaviour> MAP_CODEC = MapCodec.unit(INSTANCE);
+    
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MAP_CODEC;
+	}
+	
+    private DispenseBehavior.DispenseResult emptyLiquid(BlockSource blockSource, ItemStack originalItemStack, ItemStack targetItemStack) {
         blockSource.level().gameEvent(null, GameEvent.FLUID_PLACE, blockSource.pos());
-        return this.consumeWithRemainder(blockSource, originalItemStack, targetItemStack);
+        return DispenseBehavior.consumeWithRemainder(blockSource, originalItemStack, targetItemStack);
     }
     
-    protected ItemStack execute(BlockSource blockSource, ItemStack stack) {
+    public DispenseBehavior.DispenseResult execute(BlockSource blockSource, ItemStack stack) {
         ServerLevel level = blockSource.level();
-        if (level.isClientSide()) {
-            return stack;
-        }
         BlockPos pos = blockSource.pos().relative(blockSource.state().getValue(DispenserBlock.FACING));
         BlockState targetState = level.getBlockState(pos);
         if (targetState.is(Blocks.CAULDRON)) {
             level.setBlockAndUpdate(pos, ModBlocks.MAPLE_SAP_CAULDRON.defaultBlockState().setValue(MapleSapCauldronBlock.LEVEL, 3));
-            this.setSuccess(true);
             return this.emptyLiquid(blockSource, stack, new ItemStack(Items.BUCKET));
         }
-        return super.execute(blockSource, stack);
+        return DispenseBehavior.DispenseResult.success(stack);
     }
+
+
 }

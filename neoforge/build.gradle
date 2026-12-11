@@ -48,7 +48,7 @@ repositories {
 
 dependencies {
     implementation project(":common")
-    implementation "curse.maven:farmers-delight-26-neo-ver-1699768:9236189"
+    // implementation "curse.maven:farmers-delight-26-neo-ver-1699768:9236189"
 }
 
 TaskCollection.metaClass.excludingNeoTasks = { ->

@@ -140,15 +140,10 @@ public class ModCreativeModeTabContents
         addToList(ModBlocks.SEASHELL_TILE_SLAB);
         addToList(ModBlocks.SEASHELL_TILE_WALL);
         addToList(ModBlocks.POT);
-        addToList(ModBlocks.THIN_ICE);
         addToList(ModBlocks.ICE_BRICKS);
         addToList(ModBlocks.ICE_BRICK_STAIRS);
         addToList(ModBlocks.ICE_BRICK_SLAB);
         addToList(ModBlocks.ICE_BRICK_WALL);
-        addToList(ModBlocks.SNOW_BRICKS);
-        addToList(ModBlocks.SNOW_BRICK_STAIRS);
-        addToList(ModBlocks.SNOW_BRICK_SLAB);
-        addToList(ModBlocks.SNOW_BRICK_WALL);
 
         addToList(ModBlocks.AZALEA_FLOWER);
         addToList(ModBlocks.SURFACE_MOSS);
@@ -296,16 +291,10 @@ public class ModCreativeModeTabContents
             addToList(ModBlocks.ICE_BRICK_STAIRS, CreativeModeTabs.BUILDING_BLOCKS, Operation.AFTER, ModBlocks.ICE_BRICKS);
             addToList(ModBlocks.ICE_BRICK_SLAB, CreativeModeTabs.BUILDING_BLOCKS, Operation.AFTER, ModBlocks.ICE_BRICK_STAIRS);
             addToList(ModBlocks.ICE_BRICK_WALL, CreativeModeTabs.BUILDING_BLOCKS, Operation.AFTER, ModBlocks.ICE_BRICK_SLAB);
-
-            addToList(ModBlocks.SNOW_BRICKS, CreativeModeTabs.BUILDING_BLOCKS, Operation.INSERT, null);
-            addToList(ModBlocks.SNOW_BRICK_STAIRS, CreativeModeTabs.BUILDING_BLOCKS, Operation.AFTER, ModBlocks.SNOW_BRICKS);
-            addToList(ModBlocks.SNOW_BRICK_SLAB, CreativeModeTabs.BUILDING_BLOCKS, Operation.AFTER, ModBlocks.SNOW_BRICK_STAIRS);
-            addToList(ModBlocks.SNOW_BRICK_WALL, CreativeModeTabs.BUILDING_BLOCKS, Operation.AFTER, ModBlocks.SNOW_BRICK_SLAB);
             
             addToList(ModBlocks.SURFACE_MOSS, CreativeModeTabs.NATURAL_BLOCKS, Operation.BEFORE, Items.GLOW_LICHEN);
             addToList(ModBlocks.MOSS_LAYER, CreativeModeTabs.NATURAL_BLOCKS, Operation.AFTER, Items.MOSS_CARPET);
             addToList(ModBlocks.PALE_MOSS_LAYER, CreativeModeTabs.NATURAL_BLOCKS, Operation.AFTER, Items.PALE_MOSS_CARPET);
-            addToList(ModBlocks.THIN_ICE, CreativeModeTabs.NATURAL_BLOCKS, Operation.BEFORE, Items.ICE);
             addToList(ModBlocks.COCONUT, CreativeModeTabs.NATURAL_BLOCKS, Operation.AFTER, Items.CACTUS);
             addToList(ModBlocks.AZALEA_FLOWER, CreativeModeTabs.NATURAL_BLOCKS, Operation.AFTER, Items.TORCHFLOWER);
             addToList(ModBlocks.SEASHELL, CreativeModeTabs.NATURAL_BLOCKS, Operation.AFTER, Items.DRIED_KELP_BLOCK);

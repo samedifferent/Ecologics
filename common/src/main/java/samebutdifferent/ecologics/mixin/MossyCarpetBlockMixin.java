@@ -63,7 +63,7 @@ public class MossyCarpetBlockMixin extends Block {
                 if (!level.isClientSide()) level.setBlockAndUpdate(pos, ModBlocks.PALE_MOSS_LAYER.defaultBlockState().setValue(MossLayerBlock.LAYERS, 2));
                 if (!player.isCreative()) item.shrink(1);
             }
-            level.playSound(player, pos, SoundEvents.MOSS_CARPET_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(player, pos, SoundEvents.MOSS_CARPET.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.SUCCESS;
         }
         if (item.is(ItemTags.SHEARS) && (player.getInBlockState() != state)) {

@@ -2,7 +2,6 @@ package samebutdifferent.ecologics.entity;
 
 import java.util.EnumSet;
 import java.util.List;
-
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.advancements.triggers.CriteriaTriggers;
@@ -17,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -33,7 +33,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.BreathAirGoal;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
@@ -58,7 +58,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.pathfinder.AmphibiousNodeEvaluator;
 import net.minecraft.world.level.pathfinder.PathFinder;
@@ -71,7 +70,8 @@ import samebutdifferent.ecologics.registry.ModLootTables;
 import samebutdifferent.ecologics.registry.ModSoundEvents;
 import samebutdifferent.ecologics.registry.ModTags;
 
-public class Penguin extends Animal {
+public class Penguin extends Animal 
+{
     private static final EntityDataAccessor<Boolean> PREGNANT = SynchedEntityData.defineId(Penguin.class, EntityDataSerializers.BOOLEAN);
     private float slideAnimationProgress;
     private float lastSlideAnimationProgress;
@@ -356,7 +356,7 @@ public class Penguin extends Animal {
     }
 
     public boolean canSlide() {
-        return this.level().getBlockState(this.blockPosition().below()).is(Blocks.ICE) && !this.isInLove() && !this.isPregnant() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6;
+        return this.level().getBlockState(this.blockPosition().below()).is(BlockTags.ICE) && !this.isInLove() && !this.isPregnant() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6;
     }
 
     private void updateSlidingAnimation() {
@@ -422,11 +422,11 @@ public class Penguin extends Animal {
         }
     }
 
-    static class PenguinLookControl extends LookControl {
-        private final int maxYRotFromCenter;
-
-        public PenguinLookControl(Mob mob, int maxYRotFromCenter) {
-            super(mob);
+    static class PenguinLookControl extends SmoothSwimmingLookControl {
+    	private final int maxYRotFromCenter;
+    	
+        public PenguinLookControl(final Penguin mob, final int maxYRotFromCenter) {
+            super(mob, maxYRotFromCenter);
             this.maxYRotFromCenter = maxYRotFromCenter;
         }
 

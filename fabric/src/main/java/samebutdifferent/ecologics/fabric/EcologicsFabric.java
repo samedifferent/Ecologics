@@ -66,8 +66,8 @@ import samebutdifferent.ecologics.block.interaction.MapleSapCauldronInteraction;
 import samebutdifferent.ecologics.config.ConfigCommon;
 import samebutdifferent.ecologics.entity.Penguin;
 import samebutdifferent.ecologics.entity.data.CamelChestDataHelper;
-import samebutdifferent.ecologics.fabric.integration.RusticDelightCompat;
-import samebutdifferent.ecologics.fabric.integration.farmersdelight.FarmersDelightCompat;
+//import samebutdifferent.ecologics.fabric.integration.RusticDelightCompat;
+//import samebutdifferent.ecologics.fabric.integration.farmersdelight.FarmersDelightCompat;
 import samebutdifferent.ecologics.fabric.registry.CamelChestDataHelperFabric;
 import samebutdifferent.ecologics.fabric.registry.ModDataAttachments;
 import samebutdifferent.ecologics.registry.ModBlocks;
@@ -98,15 +98,16 @@ public class EcologicsFabric implements ModInitializer
         Ecologics.FLAMMABLES.forEach((block, pair) -> { FlammableBlockRegistry.getInstance(Blocks.FIRE).add(block, pair.getA(), pair.getB()); }); // A: Encouragement, B: Flammability
         CamelChestDataHelper.registerHandler(new CamelChestDataHelperFabric());
         setupCreativeTabs();
+        registerAliases();
     }
 
     private void registerAdditionalModSupport() {
-    	if (FabricLoader.getInstance().isModLoaded("farmersdelight")) {
+    	/*if (FabricLoader.getInstance().isModLoaded("farmersdelight")) {
     		Ecologics.farmersDelight = new FarmersDelightCompat();
     	}
     	if (FabricLoader.getInstance().isModLoaded("rusticdelight")) {
     		Ecologics.rusticDelight = new RusticDelightCompat();
-    	}
+    	}*/
     }
     
     private void registerCreativeTab() {
@@ -301,5 +302,18 @@ public class EcologicsFabric implements ModInitializer
 
     private ResourceKey<PlacedFeature> getPlacedFeatureKey(String key) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, key));
+    }
+    
+    public void registerAliases() {
+        BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "thin_ice"), BuiltInRegistries.BLOCK.getKey(Blocks.BRITTLE_ICE));
+        BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_bricks"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICKS));
+        BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_stairs"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICK_STAIRS));
+        BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_slab"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICK_SLAB));
+        BuiltInRegistries.BLOCK.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_wall"), BuiltInRegistries.BLOCK.getKey(Blocks.SNOW_BRICK_WALL));
+        BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "thin_ice"), BuiltInRegistries.ITEM.getKey(Items.BRITTLE_ICE));
+        BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_bricks"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICKS));
+        BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_stairs"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICK_STAIRS));
+        BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_slab"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICK_SLAB));
+        BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "snow_brick_wall"), BuiltInRegistries.ITEM.getKey(Items.SNOW_BRICK_WALL));
     }
 }

@@ -30,7 +30,7 @@ public class SandcastleBlockItem extends BlockItem
         if (!state.is(Blocks.TURTLE_EGG)) {
             return super.useOn(context);
         } else {
-            level.playSound(context.getPlayer(), pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(context.getPlayer(), pos, SoundEvents.SAND.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             level.setBlockAndUpdate(pos, ModBlocks.SANDCASTLE.defaultBlockState().setValue(SandcastleBlock.FACING, context.getHorizontalDirection().getOpposite()).setValue(SandcastleBlock.EGGS_INSIDE, state.getValue(TurtleEggBlock.EGGS)).setValue(SandcastleBlock.HATCH, state.getValue(TurtleEggBlock.HATCH)));
             context.getItemInHand().shrink(1);
             if (context.getPlayer() instanceof ServerPlayer player) {

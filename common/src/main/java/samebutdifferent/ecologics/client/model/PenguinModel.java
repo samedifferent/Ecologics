@@ -1,8 +1,6 @@
 package samebutdifferent.ecologics.client.model;
 
-import java.util.Set;
-
-import net.minecraft.client.model.BabyModelTransform;
+//import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -19,7 +17,6 @@ import samebutdifferent.ecologics.Ecologics;
 import samebutdifferent.ecologics.client.renderer.entity.state.PenguinRenderState;
 
 public class PenguinModel extends EntityModel<PenguinRenderState> {
-    public static final MeshTransformer BABY_TRANSFORMER = new BabyModelTransform(true, 4.75F, 0.0F, 1.5F, 2.0F, 24.0F, Set.of("head"));
     public static final ModelLayerLocation PENGUIN = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "penguin"), "main");
     public static final ModelLayerLocation PENGUIN_BABY = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "penguin_baby"), "main");
     private final ModelPart body;
@@ -58,7 +55,7 @@ public class PenguinModel extends EntityModel<PenguinRenderState> {
     }
 
     public static LayerDefinition createBaby() {
-        return createBodyLayer().apply(BABY_TRANSFORMER);
+        return createBodyLayer().apply(MeshTransformer.translating(0, 24, 0)).apply(MeshTransformer.scaled(0.5F));
     }
 
     @Override

@@ -3,21 +3,21 @@
   "features": [
     {
       "data": {
-        "feature": "ecologics:red_maple_tree_leaf_litter",
+        "feature": "ecologics:red_maple_tree",
         "placement": []
       },
       "weight": 8
     },
     {
       "data": {
-        "feature": "ecologics:orange_maple_tree_leaf_litter",
+        "feature": "ecologics:orange_maple_tree",
         "placement": []
       },
       "weight": 12
     },
     {
       "data": {
-        "feature": "ecologics:yellow_maple_tree_leaf_litter",
+        "feature": "ecologics:yellow_maple_tree",
         "placement": []
       },
       "weight": 10

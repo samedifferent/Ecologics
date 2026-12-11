@@ -37,5 +37,6 @@ public class ModParticleTypes<P extends ParticleOptions>
     public static final SimpleParticleType DRIPPING_MAPLE_SAP = registerParticleType("dripping_maple_sap", false);
     public static final SimpleParticleType FALLING_MAPLE_SAP = registerParticleType("falling_maple_sap", false);
 
-    public static final ResourceKey<ParticleType<?>> MAPLE_SAP = ResourceKey.create(Registries.PARTICLE_TYPE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "maple_sap"));
+    public static final ResourceKey<ParticleType<?>> DRIPPING_MAPLE_SAP_KEY = ResourceKey.create(Registries.PARTICLE_TYPE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "dripping_maple_sap"));
+    public static final ResourceKey<ParticleType<?>> FALLING_MAPLE_SAP_KEY = ResourceKey.create(Registries.PARTICLE_TYPE, Identifier.fromNamespaceAndPath(Ecologics.MOD_ID, "falling_maple_sap"));
 }

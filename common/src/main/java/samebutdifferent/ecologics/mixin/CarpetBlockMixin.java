@@ -37,7 +37,7 @@ public abstract class CarpetBlockMixin extends Block {
                     item.shrink(1);
                 }
             }
-            level.playSound(player, pos, SoundEvents.MOSS_CARPET_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(player, pos, SoundEvents.MOSS_CARPET.placeSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.CONSUME;
